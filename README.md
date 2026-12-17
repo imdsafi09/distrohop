@@ -26,7 +26,7 @@ Dockerfiles and CI files, so you can run it on a laptop without ROS or inside CI
 ## Install
 
 ```
-pip install git+https://github.com/imdsafi09/distrohop
+pip install distrohop
 ```
 
 Python 3.10 or newer. The only dependency is PyYAML.
@@ -55,7 +55,7 @@ Comments and strings are skipped. A commented-out `ament_target_dependencies(...
 ### In GitHub Actions
 
 ```yaml
-- run: pip install git+https://github.com/imdsafi09/distrohop
+- run: pip install distrohop
 - run: distrohop scan . --from humble --to lyrical --format sarif -o distrohop.sarif --fail-on never
 - uses: github/codeql-action/upload-sarif@v3
   with:
