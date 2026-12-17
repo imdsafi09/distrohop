@@ -1,0 +1,73 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  # Build a Humble-era workspace on each newer ROS 2 version, before and after `distrohop fix`.
+  ros2:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [humble, jazzy, kilted, lyrical]
+    container: ros:${{ matrix.distro }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      D: ${{ matrix.distro }}
+      WS: /tmp/ws
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          apt-get update
+          apt-get install -y python3-venv ros-$D-tf2-geometry-msgs ros-$D-tf2-ros
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q .
+          cp -r tests/ros/old_ws $WS
+      - name: Humble code as it is
+        run: |
+          source /opt/ros/$D/setup.bash
+          cd $WS
+          /tmp/venv/bin/distrohop scan . --from humble --to $D --fail-on never
+          if colcon build --event-handlers console_direct+; then
+            if [ "$D" != humble ]; then echo "::error::the unfixed workspace built on $D; the test workspace no longer shows a break"; exit 1; fi
+          else
+            if [ "$D" = humble ]; then echo "::error::the test workspace does not build on humble"; exit 1; fi
+            echo "Does not build on $D, as expected."
+          fi
+          rm -rf build install log
+      - name: distrohop fix
+        run: |
+          cd $WS
+          /tmp/venv/bin/distrohop fix . --from humble --to $D --warnings
+          /tmp/venv/bin/distrohop fix . --from humble --to $D --warnings --write
+          /tmp/venv/bin/distrohop scan . --from humble --to $D --fail-on error
+      - name: Build after the fix, deprecation warnings as errors
+        run: |
+          source /opt/ros/$D/setup.bash
+          cd $WS
+          colcon build --event-handlers console_direct+ \
+            --cmake-args "-DCMAKE_CXX_FLAGS=-Werror=deprecated-declarations -Werror=cpp"
+      - name: Run it
+        run: |
+          source /opt/ros/$D/setup.bash
+          cd $WS
+          source install/setup.bash
+          ros2 run hop_cpp hop_node
+          python3 hop_check.py
