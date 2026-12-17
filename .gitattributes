@@ -1,1 +1,4 @@
 * text=auto eol=lf
+# Count the saved ROS 2 sources and the sample packages in GitHub's language stats
+research/** linguist-vendored=false linguist-detectable=true
+tests/** linguist-vendored=false linguist-detectable=true
