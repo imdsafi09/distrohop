@@ -1,1 +1,5 @@
 * text=auto eol=lf
+# Copies of upstream ROS 2 files and test samples: keep them out of the language stats
+research/** linguist-vendored
+tests/fixtures/** linguist-vendored
+tests/ros/** linguist-vendored
