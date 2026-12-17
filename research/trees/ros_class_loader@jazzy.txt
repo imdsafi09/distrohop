@@ -1,0 +1,11 @@
+CMakeLists.txt
+class_loader-extras.cmake
+cmake/class_loader_hide_library_symbols.cmake
+include/class_loader/class_loader.hpp
+include/class_loader/class_loader_core.hpp
+include/class_loader/exceptions.hpp
+include/class_loader/meta_object.hpp
+include/class_loader/multi_library_class_loader.hpp
+include/class_loader/register_macro.hpp
+include/class_loader/visibility_control.hpp
+package.xml

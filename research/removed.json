@@ -1,0 +1,1550 @@
+[
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "controller_interface/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "controller_interface/include/controller_interface/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "controller_manager/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "controller_manager/include/controller_manager/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "fake_components/generic_system.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "hardware_interface/include/fake_components/generic_system.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "fake_components/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "hardware_interface/include/fake_components/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "hardware_interface/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "hardware_interface/include/hardware_interface/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "joint_limits_interface/joint_limits_interface.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "joint_limits_interface/include/joint_limits_interface/joint_limits_interface.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "joint_limits_interface/joint_limits_interface_exception.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "joint_limits_interface/include/joint_limits_interface/joint_limits_interface_exception.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "joint_limits_interface/joint_limits_urdf.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "joint_limits_interface/include/joint_limits_interface/joint_limits_urdf.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "mock_components/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "hardware_interface/include/mock_components/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_control",
+  "kind": "header",
+  "name": "transmission_interface/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "transmission_interface/include/transmission_interface/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "ackermann_steering_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "ackermann_steering_controller/include/ackermann_steering_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "admittance_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "admittance_controller/include/admittance_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "bicycle_steering_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "bicycle_steering_controller/include/bicycle_steering_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "diff_drive_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "diff_drive_controller/include/diff_drive_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "effort_controllers/joint_group_effort_controller.hpp",
+  "gone_in": "master",
+  "last": "kilted",
+  "replacement": null,
+  "path": "effort_controllers/include/effort_controllers/joint_group_effort_controller.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "effort_controllers/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "effort_controllers/include/effort_controllers/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "force_torque_sensor_broadcaster/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "force_torque_sensor_broadcaster/include/force_torque_sensor_broadcaster/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "forward_command_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "forward_command_controller/include/forward_command_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "gpio_controllers/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "gpio_controllers/include/gpio_controllers/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "gripper_controllers/gripper_action_controller.hpp",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "gripper_controllers/include/gripper_controllers/gripper_action_controller.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "gripper_controllers/gripper_action_controller_impl.hpp",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "gripper_controllers/include/gripper_controllers/gripper_action_controller_impl.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "gripper_controllers/hardware_interface_adapter.hpp",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "gripper_controllers/include/gripper_controllers/hardware_interface_adapter.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "gripper_controllers/visibility_control.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "gripper_controllers/include/gripper_controllers/visibility_control.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "imu_sensor_broadcaster/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "imu_sensor_broadcaster/include/imu_sensor_broadcaster/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "joint_state_broadcaster/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "joint_state_broadcaster/include/joint_state_broadcaster/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "joint_trajectory_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "joint_trajectory_controller/include/joint_trajectory_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "mecanum_drive_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "mecanum_drive_controller/include/mecanum_drive_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "pid_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "pid_controller/include/pid_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "pose_broadcaster/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "pose_broadcaster/include/pose_broadcaster/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "position_controllers/joint_group_position_controller.hpp",
+  "gone_in": "master",
+  "last": "kilted",
+  "replacement": null,
+  "path": "position_controllers/include/position_controllers/joint_group_position_controller.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "position_controllers/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "position_controllers/include/position_controllers/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "range_sensor_broadcaster/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "range_sensor_broadcaster/include/range_sensor_broadcaster/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "steering_controllers_library/steering_odometry.hpp",
+  "gone_in": "master",
+  "last": "kilted",
+  "replacement": null,
+  "path": "steering_controllers_library/include/steering_controllers_library/steering_odometry.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "steering_controllers_library/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "steering_controllers_library/include/steering_controllers_library/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "tricycle_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "tricycle_controller/include/tricycle_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "tricycle_steering_controller/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "tricycle_steering_controller/include/tricycle_steering_controller/visibility_control.h"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "velocity_controllers/joint_group_velocity_controller.hpp",
+  "gone_in": "master",
+  "last": "kilted",
+  "replacement": null,
+  "path": "velocity_controllers/include/velocity_controllers/joint_group_velocity_controller.hpp"
+ },
+ {
+  "repo": "ros-controls_ros2_controllers",
+  "kind": "header",
+  "name": "velocity_controllers/visibility_control.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "velocity_controllers/include/velocity_controllers/visibility_control.h"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_behavior_tree/bt_conversions.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_behavior_tree/include/nav2_behavior_tree/bt_conversions.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_behavior_tree/plugins/condition/is_path_valid_condition.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_behavior_tree/include/nav2_behavior_tree/plugins/condition/is_path_valid_condition.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_bt_navigator/navigator.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_bt_navigator/include/nav2_bt_navigator/navigator.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_core/exceptions.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_core/include/nav2_core/exceptions.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_costmap_2d/array_parser.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_costmap_2d/include/nav2_costmap_2d/array_parser.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_graceful_controller/path_handler.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_graceful_controller/include/nav2_graceful_controller/path_handler.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_mppi_controller/critics/path_align_legacy_critic.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_mppi_controller/include/nav2_mppi_controller/critics/path_align_legacy_critic.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_mppi_controller/tools/apple_utils.hpp",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "nav2_mppi_controller/include/nav2_mppi_controller/tools/apple_utils.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_mppi_controller/tools/path_handler.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_mppi_controller/include/nav2_mppi_controller/tools/path_handler.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_smoother/smoother_utils.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_smoother/include/nav2_smoother/smoother_utils.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_util/clear_entirely_costmap_service_client.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_util/include/nav2_util/clear_entirely_costmap_service_client.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_util/lifecycle_node.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_util/include/nav2_util/lifecycle_node.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_util/lifecycle_utils.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_util/include/nav2_util/lifecycle_utils.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_util/node_thread.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_util/include/nav2_util/node_thread.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_util/node_utils.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_util/include/nav2_util/node_utils.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_util/service_client.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_util/include/nav2_util/service_client.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_util/simple_action_server.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_util/include/nav2_util/simple_action_server.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav2_util/validate_messages.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_util/include/nav2_util/validate_messages.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav_2d_utils/odom_subscriber.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_dwb_controller/nav_2d_utils/include/nav_2d_utils/odom_subscriber.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav_2d_utils/parameters.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_dwb_controller/nav_2d_utils/include/nav_2d_utils/parameters.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "header",
+  "name": "nav_2d_utils/tf_help.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "nav2_dwb_controller/nav_2d_utils/include/nav_2d_utils/tf_help.hpp"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "python",
+  "name": "nav2_common.launch.parse_multirobot_pose",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "nav2_common/nav2_common/launch/parse_multirobot_pose.py"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "python",
+  "name": "src.behaviors.backup.test_backup_behavior_launch",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_system_tests/src/behaviors/backup/test_backup_behavior_launch.py"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "python",
+  "name": "src.behaviors.drive_on_heading.test_drive_on_heading_behavior_launch",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_system_tests/src/behaviors/drive_on_heading/test_drive_on_heading_behavior_launch.py"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "python",
+  "name": "src.behaviors.spin.test_spin_behavior_fake_launch",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_system_tests/src/behaviors/spin/test_spin_behavior_fake_launch.py"
+ },
+ {
+  "repo": "ros-navigation_navigation2",
+  "kind": "python",
+  "name": "src.behaviors.spin.test_spin_behavior_launch",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "nav2_system_tests/src/behaviors/spin/test_spin_behavior_launch.py"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "camera_calibration_parsers/parse.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "camera_calibration_parsers/parse.hpp",
+  "path": "camera_calibration_parsers/include/camera_calibration_parsers/parse.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "camera_calibration_parsers/parse_ini.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "camera_calibration_parsers/parse_ini.hpp",
+  "path": "camera_calibration_parsers/include/camera_calibration_parsers/parse_ini.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "camera_calibration_parsers/parse_yml.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "camera_calibration_parsers/parse_yml.hpp",
+  "path": "camera_calibration_parsers/include/camera_calibration_parsers/parse_yml.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "camera_info_manager/camera_info_manager.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "camera_info_manager/camera_info_manager.hpp",
+  "path": "camera_info_manager/include/camera_info_manager/camera_info_manager.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/camera_common.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/camera_common.hpp",
+  "path": "image_transport/include/image_transport/camera_common.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/camera_publisher.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/camera_publisher.hpp",
+  "path": "image_transport/include/image_transport/camera_publisher.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/camera_subscriber.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/camera_subscriber.hpp",
+  "path": "image_transport/include/image_transport/camera_subscriber.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/exception.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/exception.hpp",
+  "path": "image_transport/include/image_transport/exception.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/image_transport.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/image_transport.hpp",
+  "path": "image_transport/include/image_transport/image_transport.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/loader_fwds.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/loader_fwds.hpp",
+  "path": "image_transport/include/image_transport/loader_fwds.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/publisher.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/publisher.hpp",
+  "path": "image_transport/include/image_transport/publisher.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/publisher_plugin.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/publisher_plugin.hpp",
+  "path": "image_transport/include/image_transport/publisher_plugin.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/raw_publisher.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/raw_publisher.hpp",
+  "path": "image_transport/include/image_transport/raw_publisher.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/raw_subscriber.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/raw_subscriber.hpp",
+  "path": "image_transport/include/image_transport/raw_subscriber.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/simple_publisher_plugin.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/simple_publisher_plugin.hpp",
+  "path": "image_transport/include/image_transport/simple_publisher_plugin.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/simple_subscriber_plugin.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/simple_subscriber_plugin.hpp",
+  "path": "image_transport/include/image_transport/simple_subscriber_plugin.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/single_subscriber_publisher.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/single_subscriber_publisher.hpp",
+  "path": "image_transport/include/image_transport/single_subscriber_publisher.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/subscriber.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/subscriber.hpp",
+  "path": "image_transport/include/image_transport/subscriber.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/subscriber_filter.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/subscriber_filter.hpp",
+  "path": "image_transport/include/image_transport/subscriber_filter.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/subscriber_plugin.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/subscriber_plugin.hpp",
+  "path": "image_transport/include/image_transport/subscriber_plugin.h"
+ },
+ {
+  "repo": "ros-perception_image_common",
+  "kind": "header",
+  "name": "image_transport/transport_hints.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_transport/transport_hints.hpp",
+  "path": "image_transport/include/image_transport/transport_hints.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "compressed_depth_image_transport/codec.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "compressed_depth_image_transport/codec.hpp",
+  "path": "compressed_depth_image_transport/include/compressed_depth_image_transport/codec.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "compressed_depth_image_transport/compressed_depth_publisher.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "compressed_depth_image_transport/compressed_depth_publisher.hpp",
+  "path": "compressed_depth_image_transport/include/compressed_depth_image_transport/compressed_depth_publisher.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "compressed_depth_image_transport/compressed_depth_subscriber.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "compressed_depth_image_transport/compressed_depth_subscriber.hpp",
+  "path": "compressed_depth_image_transport/include/compressed_depth_image_transport/compressed_depth_subscriber.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "compressed_depth_image_transport/compression_common.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "compressed_depth_image_transport/compression_common.hpp",
+  "path": "compressed_depth_image_transport/include/compressed_depth_image_transport/compression_common.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "compressed_image_transport/compressed_publisher.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "compressed_image_transport/compressed_publisher.hpp",
+  "path": "compressed_image_transport/include/compressed_image_transport/compressed_publisher.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "compressed_image_transport/compressed_subscriber.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "compressed_image_transport/compressed_subscriber.hpp",
+  "path": "compressed_image_transport/include/compressed_image_transport/compressed_subscriber.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "compressed_image_transport/compression_common.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "compressed_image_transport/compression_common.hpp",
+  "path": "compressed_image_transport/include/compressed_image_transport/compression_common.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "theora_image_transport/theora_publisher.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "theora_image_transport/theora_publisher.hpp",
+  "path": "theora_image_transport/include/theora_image_transport/theora_publisher.h"
+ },
+ {
+  "repo": "ros-perception_image_transport_plugins",
+  "kind": "header",
+  "name": "theora_image_transport/theora_subscriber.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "theora_image_transport/theora_subscriber.hpp",
+  "path": "theora_image_transport/include/theora_image_transport/theora_subscriber.h"
+ },
+ {
+  "repo": "ros-perception_perception_pcl",
+  "kind": "header",
+  "name": "pcl_ros/pcl_nodelet.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "pcl_ros/include/pcl_ros/pcl_nodelet.hpp"
+ },
+ {
+  "repo": "ros-perception_point_cloud_transport",
+  "kind": "header",
+  "name": "point_cloud_transport/republish.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "point_cloud_transport/include/point_cloud_transport/republish.hpp"
+ },
+ {
+  "repo": "ros-perception_vision_opencv",
+  "kind": "header",
+  "name": "cv_bridge/cv_bridge.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "cv_bridge/cv_bridge.hpp",
+  "path": "cv_bridge/include/cv_bridge/cv_bridge.h"
+ },
+ {
+  "repo": "ros-perception_vision_opencv",
+  "kind": "header",
+  "name": "cv_bridge/rgb_colors.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "cv_bridge/rgb_colors.hpp",
+  "path": "cv_bridge/include/cv_bridge/rgb_colors.h"
+ },
+ {
+  "repo": "ros-perception_vision_opencv",
+  "kind": "header",
+  "name": "image_geometry/pinhole_camera_model.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_geometry/pinhole_camera_model.hpp",
+  "path": "image_geometry/include/image_geometry/pinhole_camera_model.h"
+ },
+ {
+  "repo": "ros-perception_vision_opencv",
+  "kind": "header",
+  "name": "image_geometry/stereo_camera_model.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "image_geometry/stereo_camera_model.hpp",
+  "path": "image_geometry/include/image_geometry/stereo_camera_model.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/LinearMath/Matrix3x3.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/LinearMath/Matrix3x3.hpp",
+  "path": "tf2/include/tf2/LinearMath/Matrix3x3.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/LinearMath/MinMax.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/LinearMath/MinMax.hpp",
+  "path": "tf2/include/tf2/LinearMath/MinMax.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/LinearMath/QuadWord.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/LinearMath/QuadWord.hpp",
+  "path": "tf2/include/tf2/LinearMath/QuadWord.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/LinearMath/Quaternion.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/LinearMath/Quaternion.hpp",
+  "path": "tf2/include/tf2/LinearMath/Quaternion.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/LinearMath/Scalar.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/LinearMath/Scalar.hpp",
+  "path": "tf2/include/tf2/LinearMath/Scalar.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/LinearMath/Transform.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/LinearMath/Transform.hpp",
+  "path": "tf2/include/tf2/LinearMath/Transform.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/LinearMath/Vector3.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/LinearMath/Vector3.hpp",
+  "path": "tf2/include/tf2/LinearMath/Vector3.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/buffer_core.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/buffer_core.hpp",
+  "path": "tf2/include/tf2/buffer_core.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/buffer_core_interface.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/buffer_core_interface.hpp",
+  "path": "tf2/include/tf2/buffer_core_interface.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/convert.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/convert.hpp",
+  "path": "tf2/include/tf2/convert.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/exceptions.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/exceptions.hpp",
+  "path": "tf2/include/tf2/exceptions.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/impl/convert.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/impl/convert.hpp",
+  "path": "tf2/include/tf2/impl/convert.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/impl/utils.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/impl/utils.hpp",
+  "path": "tf2/include/tf2/impl/utils.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/time.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/time.hpp",
+  "path": "tf2/include/tf2/time.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/time_cache.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/time_cache.hpp",
+  "path": "tf2/include/tf2/time_cache.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/transform_datatypes.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/transform_datatypes.hpp",
+  "path": "tf2/include/tf2/transform_datatypes.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/transform_storage.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/transform_storage.hpp",
+  "path": "tf2/include/tf2/transform_storage.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2/utils.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "tf2/utils.hpp",
+  "path": "tf2/include/tf2/utils.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2_bullet/tf2_bullet.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "tf2_bullet/tf2_bullet.hpp",
+  "path": "tf2_bullet/include/tf2_bullet/tf2_bullet.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2_eigen/tf2_eigen.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "tf2_eigen/tf2_eigen.hpp",
+  "path": "tf2_eigen/include/tf2_eigen/tf2_eigen.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2_geometry_msgs/tf2_geometry_msgs.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "tf2_geometry_msgs/tf2_geometry_msgs.hpp",
+  "path": "tf2_geometry_msgs/include/tf2_geometry_msgs/tf2_geometry_msgs.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2_kdl/tf2_kdl.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "tf2_kdl/tf2_kdl.hpp",
+  "path": "tf2_kdl/include/tf2_kdl/tf2_kdl.h"
+ },
+ {
+  "repo": "ros2_geometry2",
+  "kind": "header",
+  "name": "tf2_sensor_msgs/tf2_sensor_msgs.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": "tf2_sensor_msgs/tf2_sensor_msgs.hpp",
+  "path": "tf2_sensor_msgs/include/tf2_sensor_msgs/tf2_sensor_msgs.h"
+ },
+ {
+  "repo": "ros2_launch",
+  "kind": "python",
+  "name": "launch.some_actions_type",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "launch/launch/some_actions_type.py"
+ },
+ {
+  "repo": "ros2_launch",
+  "kind": "python",
+  "name": "launch.utilities.create_future_impl",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "launch/launch/utilities/create_future_impl.py"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/cache.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/cache.hpp",
+  "path": "include/message_filters/cache.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/chain.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/chain.hpp",
+  "path": "include/message_filters/chain.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/connection.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/connection.hpp",
+  "path": "include/message_filters/connection.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/message_event.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/message_event.hpp",
+  "path": "include/message_filters/message_event.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/message_traits.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/message_traits.hpp",
+  "path": "include/message_filters/message_traits.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/null_types.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/null_types.hpp",
+  "path": "include/message_filters/null_types.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/parameter_adapter.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/parameter_adapter.hpp",
+  "path": "include/message_filters/parameter_adapter.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/pass_through.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/pass_through.hpp",
+  "path": "include/message_filters/pass_through.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/signal1.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/signal1.hpp",
+  "path": "include/message_filters/signal1.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/signal9.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/signal9.hpp",
+  "path": "include/message_filters/signal9.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/simple_filter.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/simple_filter.hpp",
+  "path": "include/message_filters/simple_filter.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/subscriber.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/subscriber.hpp",
+  "path": "include/message_filters/subscriber.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/sync_policies/approximate_time.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/sync_policies/approximate_time.hpp",
+  "path": "include/message_filters/sync_policies/approximate_time.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/sync_policies/exact_time.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/sync_policies/exact_time.hpp",
+  "path": "include/message_filters/sync_policies/exact_time.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/sync_policies/latest_time.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/sync_policies/latest_time.hpp",
+  "path": "include/message_filters/sync_policies/latest_time.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/synchronizer.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/synchronizer.hpp",
+  "path": "include/message_filters/synchronizer.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/time_sequencer.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/time_sequencer.hpp",
+  "path": "include/message_filters/time_sequencer.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/time_synchronizer.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/time_synchronizer.hpp",
+  "path": "include/message_filters/time_synchronizer.h"
+ },
+ {
+  "repo": "ros2_message_filters",
+  "kind": "header",
+  "name": "message_filters/visibility_control.h",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": "message_filters/visibility_control.hpp",
+  "path": "include/message_filters/visibility_control.h"
+ },
+ {
+  "repo": "ros2_rcl",
+  "kind": "header",
+  "name": "rcl/localhost.h",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "rcl/include/rcl/localhost.h"
+ },
+ {
+  "repo": "ros2_rclcpp",
+  "kind": "header",
+  "name": "rclcpp/executors/static_executor_entities_collector.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rclcpp/include/rclcpp/executors/static_executor_entities_collector.hpp"
+ },
+ {
+  "repo": "ros2_rclcpp",
+  "kind": "header",
+  "name": "rclcpp/executors/static_single_threaded_executor.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "rclcpp/include/rclcpp/executors/static_single_threaded_executor.hpp"
+ },
+ {
+  "repo": "ros2_rclcpp",
+  "kind": "header",
+  "name": "rclcpp/memory_strategies.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "rclcpp/include/rclcpp/memory_strategies.hpp"
+ },
+ {
+  "repo": "ros2_rclcpp",
+  "kind": "header",
+  "name": "rclcpp/qos_event.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rclcpp/include/rclcpp/qos_event.hpp"
+ },
+ {
+  "repo": "ros2_rclcpp",
+  "kind": "header",
+  "name": "rclcpp/scope_exit.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rclcpp/include/rclcpp/scope_exit.hpp"
+ },
+ {
+  "repo": "ros2_rclpy",
+  "kind": "python",
+  "name": "rclpy.qos_event",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "rclpy/rclpy/qos_event.py"
+ },
+ {
+  "repo": "ros2_rclpy",
+  "kind": "python",
+  "name": "rclpy.topic_endpoint_info",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "rclpy/rclpy/topic_endpoint_info.py"
+ },
+ {
+  "repo": "ros2_rcpputils",
+  "kind": "header",
+  "name": "rcppmath/clamp.hpp",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "include/rcppmath/clamp.hpp"
+ },
+ {
+  "repo": "ros2_rcpputils",
+  "kind": "header",
+  "name": "rcppmath/rolling_mean_accumulator.hpp",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "include/rcppmath/rolling_mean_accumulator.hpp"
+ },
+ {
+  "repo": "ros2_rcpputils",
+  "kind": "header",
+  "name": "rcpputils/get_env.hpp",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "include/rcpputils/get_env.hpp"
+ },
+ {
+  "repo": "ros2_rcutils",
+  "kind": "header",
+  "name": "rcutils/get_env.h",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "include/rcutils/get_env.h"
+ },
+ {
+  "repo": "ros2_rcutils",
+  "kind": "python",
+  "name": "__init__",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "rcutils/__init__.py"
+ },
+ {
+  "repo": "ros2_rcutils",
+  "kind": "python",
+  "name": "logging",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "rcutils/logging.py"
+ },
+ {
+  "repo": "ros2_rmw",
+  "kind": "header",
+  "name": "rmw/localhost.h",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "rmw/include/rmw/localhost.h"
+ },
+ {
+  "repo": "ros2_ros2_tracing",
+  "kind": "header",
+  "name": "tracetools/visibility_control.hpp",
+  "gone_in": "kilted",
+  "last": "jazzy",
+  "replacement": null,
+  "path": "tracetools/include/tracetools/visibility_control.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_cpp/storage_options.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_cpp/include/rosbag2_cpp/storage_options.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_cpp/typesupport_helpers.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "rosbag2_cpp/include/rosbag2_cpp/typesupport_helpers.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_storage_default_plugins/sqlite/sqlite_exception.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_storage_default_plugins/include/rosbag2_storage_default_plugins/sqlite/sqlite_exception.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_storage_default_plugins/sqlite/sqlite_pragmas.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_storage_default_plugins/include/rosbag2_storage_default_plugins/sqlite/sqlite_pragmas.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_storage_default_plugins/sqlite/sqlite_statement_wrapper.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_storage_default_plugins/include/rosbag2_storage_default_plugins/sqlite/sqlite_statement_wrapper.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_storage_default_plugins/sqlite/sqlite_storage.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_storage_default_plugins/include/rosbag2_storage_default_plugins/sqlite/sqlite_storage.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_storage_default_plugins/sqlite/sqlite_wrapper.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_storage_default_plugins/include/rosbag2_storage_default_plugins/sqlite/sqlite_wrapper.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_storage_default_plugins/visibility_control.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_storage_default_plugins/include/rosbag2_storage_default_plugins/visibility_control.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_storage_mcap/message_definition_cache.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_storage_mcap/include/rosbag2_storage_mcap/message_definition_cache.hpp"
+ },
+ {
+  "repo": "ros2_rosbag2",
+  "kind": "header",
+  "name": "rosbag2_transport/qos.hpp",
+  "gone_in": "jazzy",
+  "last": "humble",
+  "replacement": null,
+  "path": "rosbag2_transport/include/rosbag2_transport/qos.hpp"
+ },
+ {
+  "repo": "ros2_rviz",
+  "kind": "header",
+  "name": "rviz_default_plugins/displays/image/image_transport_display.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "rviz_default_plugins/include/rviz_default_plugins/displays/image/image_transport_display.hpp"
+ },
+ {
+  "repo": "ros_pluginlib",
+  "kind": "header",
+  "name": "pluginlib/impl/split.hpp",
+  "gone_in": "lyrical",
+  "last": "kilted",
+  "replacement": null,
+  "path": "pluginlib/include/pluginlib/impl/split.hpp"
+ }
+]

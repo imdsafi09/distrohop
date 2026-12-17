@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distrohop"
+version = "0.1.0"
+description = "Find and fix what breaks when ROS 2 code moves from Humble to Jazzy, Kilted or Lyrical"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Muhammad Imad" }]
+keywords = ["ros2", "ros", "migration", "humble", "jazzy", "lyrical", "upgrade", "linter"]
+dependencies = ["pyyaml>=5.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+distrohop = "distrohop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+distrohop = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

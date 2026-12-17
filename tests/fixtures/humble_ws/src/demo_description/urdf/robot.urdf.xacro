@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot name="bot" xmlns:xacro="http://ros.org/wiki/xacro">
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so"/>
+  </gazebo>
+</robot>

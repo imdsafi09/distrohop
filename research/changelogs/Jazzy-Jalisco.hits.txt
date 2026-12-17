@@ -1,0 +1,119 @@
+ament_clang_tidy	remove AMENT_IGNORE check in clang-tidy when looking for compilation db
+camera_calibration_parsers	Removed C headers: camera_info_manager camera_calibration_parsers
+camera_info_manager	Removed C headers: camera_info_manager camera_calibration_parsers
+class_loader	Remove all uses of ament_target_dependencies.
+demo_nodes_cpp	Fix gcc warnings when building with optimizations.
+demo_nodes_cpp	Remove unnecessary captures in the various demos.
+geometry_msgs	Remove references to index.ros.org.
+gz_cmake_vendor	Patch the pkg-config directory in the gz-cmake code.
+gz_math_vendor	Remove Nate
+image_transport	Removed C headers
+interactive_markers	Fixed C++20 warning that ‘++’ expression of ‘volatile’-qualified type is deprecated
+launch	Remove the deprecated some_actions_type.py
+launch_ros	Remove create_future implementation.
+libcurl_vendor	Add "lib" to the Windows curl search path.
+libyaml_vendor	remove rcpputils and rcutils dependency
+message_filters	Remove 'using' keyword in message_filters
+message_filters	Remove the use of ament_target_dependencies.
+nav_msgs	Removed TODO
+pluginlib	Remove redundant throw of a std::runtime_error
+python_qt_binding	Remove unnecessary parentheses around assert.
+qt_gui	Remove unnecessary parentheses for assert.
+quality_of_service_demo_py	Use non-deprecated rclpy import.
+rcl	Remove unnecessary macros.
+rcl	remove static function rcl_ret_from_rcutils_ret().
+rcl	Remove AMENT_DEPENDENCIES from rcl_add_custom_gtest.
+rcl	Remove unncecessary dependencies in tests
+rcl	Remove most remaining uses of ament_target_dependencies.
+rcl	Just remove rcpputils::fs dependency
+rcl_action	Remove most remaining uses of ament_target_dependencies.
+rcl_lifecycle	Remove most remaining uses of ament_target_dependencies.
+rcl_logging_interface	Remove the last uses of ament_target_dependencies in this repo.
+rcl_logging_noop	Remove the last uses of ament_target_dependencies in this repo.
+rcl_logging_spdlog	Remove the last uses of ament_target_dependencies in this repo.
+rcl_yaml_param_parser	Just remove rcpputils::fs dependency
+rclcpp	Remove references to index.ros.org.
+rclcpp	[wjwwood] Updated "Data race fixes"
+rclcpp	Removed test_timers_manager clang warning
+rclcpp	Utilize rclcpp::WaitSet as part of the executors
+rclcpp	Implement generic client
+rclcpp	Remove the set_deprecated signatures in any_subscription_callback.
+rclcpp	Removed deprecated header
+rclcpp	Add a custom deleter when constructing rcl_service_t
+rclcpp	Remove useless ROSRate class
+rclcpp	remove invalid sized allocation test for SerializedMessage.
+rclcpp	Removing Old Connext Tests
+rclcpp	Fix C++20 allocator construct deprecation
+rclcpp	Remove unnecessary lambda captures in the tests.
+rclcpp	Remove an unused variable from the events executor tests.
+rclcpp	Remove flaky stressAddRemoveNode test
+rclcpp	remove nolint since ament_cpplint updated for the c++17 header
+rclcpp_action	Remove references to index.ros.org.
+rclcpp_action	Callback after cancel
+rclcpp_components	Remove references to index.ros.org.
+rclcpp_lifecycle	Remove references to index.ros.org.
+rclpy	Remove parentheses from assert statements.
+rcutils	Removed warnings - strict-prototypes
+rcutils	Remove two last uses of ament_target_dependencies.
+rcutils	Remove unused 'max' functions from sha256.c
+rmw	Removed warnings - strict-prototypes
+rmw	Remove unnecessary c++14 flag.
+rmw_cyclonedds_cpp	Remove a bunch of unnecessary macros.
+rmw_dds_common	Just remove rcpputils::fs dependency
+rmw_fastrtps_dynamic_cpp	Improve wide string (de)serialization in rwm_dynamic_fastrtps_cpp
+rmw_fastrtps_shared_cpp	Remove an unnecessary constructor.
+robot_state_publisher	Remove ament_target_dependencies.
+ros2component	Warning: get_parameter_value() is deprecated.
+ros2doctor	Remove references to https://index.ros.org
+ros2param	Warning: get_parameter_value() is deprecated.
+ros2topic	Remove parentheses from assert statement.
+rosbag2_storage	Remove rcpputils::fs dependencies from rosbag2_storages
+rosbag2_storage_mcap	Remove rcpputils::fs dependencies from rosbag2_storages
+rosbag2_storage_mcap	remove unused headers
+rosbag2_storage_sqlite3	Remove rcpputils::fs dependencies from rosbag2_storages
+rosbag2_transport	Removed warnings - unqualified-std-cast-call
+rosbag2_transport	Remove unused concurrentqueue implementation.
+rosidl_cmake	Improve deprecation notice of rosidl_target_interface to give a hint on how to update the code
+rosidl_cmake	Remove unused splitting of .srv files in CMake
+rosidl_generator_cpp	Fix deprecation warnings for message constants
+rosidl_generator_dds_idl	Remove unnecessary parentheses.
+rosidl_generator_py	Revert install of .so files into python path
+rosidl_generator_type_description	Remove unnecessary parentheses.
+rosidl_parser	Remove unnecessary parentheses.
+rosidl_pycommon	Remove unnecessary parentheses.
+rosidl_typesupport_introspection_cpp	Fix deprecation warnings for message constants
+rqt_reconfigure	Remove unnecessary parentheses around if statements.
+rviz_assimp_vendor	Removed assimp warnings
+rviz_common	Remove regex_filter_property.hpp from the moc lines.
+rviz_common	Removed unused code
+rviz_common	Remove unused LineEditWithButton::simulateReturnPressed()
+rviz_common	Remove warning in depth_cloud_mld.cpp
+rviz_common	Stop inheriting from std::iterator.
+rviz_common	Remove onHelpWiki.
+rviz_default_plugins	removed enableInteraction reference
+rviz_default_plugins	Removed unused code
+rviz_ogre_vendor	Update zlib into CMakeLists.txt
+rviz_ogre_vendor	CMake: rename FeatureSummary.cmake to avoid name clashes
+rviz_rendering	Removed warning when building in release mode
+rviz_rendering	Removed unused code
+rviz_rendering_tests	Remove the loading_ascii_stl_files_fail
+shared_queues_vendor	Remove unused concurrentqueue implementation.
+spdlog_vendor	Removed spdlog_vendor warnings
+test_rclcpp	Remove an unnecessary capture in test_rclcpp.
+test_tracetools	Remove unnecessary <string> include
+test_tracetools	Remove unnecessary print in test
+tf2	Removing console_bridge
+tf2_bullet	Removed obsolete headers
+tf2_eigen	Removed obsolete headers
+tf2_eigen_kdl	Remove unnecessary use of ament_target_dependencies.
+tf2_geometry_msgs	Removed obsolete headers
+tf2_kdl	Removed obsolete headers
+tf2_ros_py	Remove 'efficient copy' prints
+tf2_sensor_msgs	Removed obsolete headers
+tracetools_launch	Remove extra single quote in LdPreload debug log
+turtlesim	Remove all uses of ament_target_dependencies.
+turtlesim	Remove the unused member variable last_state\_
+turtlesim	Heavy cleanup of the draw_square tutorial.
+turtlesim	Remove the range constraints from the holonomic parameter.
+visualization_msgs	Remove references to index.ros.org.
+yaml_cpp_vendor	Removed warnigns

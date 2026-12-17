@@ -1,0 +1,8 @@
+CMakeLists.txt
+launch/rsp-launch-urdf-command-subst.py
+launch/rsp-launch-urdf-file1.py
+launch/rsp-launch-urdf-file2.py
+launch/rsp-launch-urdf-generated.py
+launch/rsp-launch-urdf-inline.py
+launch/rsp-launch-urdf-popen.py
+package.xml

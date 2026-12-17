@@ -1,0 +1,28 @@
+== ros2_demos@humble -> ros2_demos@lyrical
+   humble branch: 33 errors, 6 warnings/notes
+     changed by maintainers in lyrical: 33; file gone: 0; line still there: 0
+   new branch: 0 errors (possible false alarms), 2 warnings
+   confirmed by rule: {'ament-target-dependencies': 24, 'header': 1, 'rclpy-qos-event-module': 8}
+== ros2_examples@humble -> ros2_examples@lyrical
+   humble branch: 44 errors, 2 warnings/notes
+     changed by maintainers in lyrical: 43; file gone: 0; line still there: 1
+       STILL THERE rclpy/topics/minimal_publisher/examples_rclpy_minimal_publisher/publisher_member_function_with_wait_for_all_acked.py:43 [rclpy-logger-warn] self.get_logger().warn('Not all messages were acknowledged.')
+   new branch: 1 errors (possible false alarms), 0 warnings
+       NEW-BRANCH ERROR rclpy/topics/minimal_publisher/examples_rclpy_minimal_publisher/publisher_member_function_with_wait_for_all_acked.py:43 [rclpy-logger-warn] self.get_logger().warn('Not all messages were acknowledged.')
+   confirmed by rule: {'ament-target-dependencies': 43}
+== ros-perception_pointcloud_to_laserscan@humble -> ros-perception_pointcloud_to_laserscan@rolling
+   humble branch: 2 errors, 8 warnings/notes
+     changed by maintainers in rolling: 2; file gone: 0; line still there: 0
+   new branch: 0 errors (possible false alarms), 8 warnings
+   confirmed by rule: {'header': 2}
+== ros-perception_image_pipeline@humble -> ros-perception_image_pipeline@rolling
+   humble branch: 72 errors, 24 warnings/notes
+     changed by maintainers in rolling: 72; file gone: 0; line still there: 0
+   new branch: 0 errors (possible false alarms), 13 warnings
+   confirmed by rule: {'rclpy-logger-warn': 1, 'header': 71}
+== cra-ros-pkg_robot_localization@humble-devel -> cra-ros-pkg_robot_localization@ros2
+   humble branch: 17 errors, 145 warnings/notes
+     changed by maintainers in ros2: 15; file gone: 2; line still there: 0
+   new branch: 0 errors (possible false alarms), 7 warnings
+   confirmed by rule: {'ament-target-dependencies': 5, 'header': 10}
+TOTAL {'old_errors': 168, 'confirmed': 165, 'kept': 1, 'gone': 2, 'new_errors': 1}

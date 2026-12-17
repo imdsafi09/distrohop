@@ -1,0 +1,87 @@
+action_tutorials_interfaces	Remove action_msgs dependency
+ament_cmake_gmock	Fix compiler warnings related to gtest/gmock
+ament_cmake_gtest	Fix compiler warnings related to gtest/gmock
+ament_package	Remove unused isolated prefix level templates
+class_loader	Remove appveyor configuration.
+example_interfaces	Remove action_msgs dependency
+google_benchmark_vendor	Remove set but unused variable
+image_transport	Remove subscriber and publisher impl methods without options
+image_transport	Deprecate impl without options
+launch	Remove the import of Literal from entity.py.
+launch	Expect deprecation warnings in tests
+launch	Remove unused variables.
+launch_pytest	Drop unused data_files entry for example_processes
+libstatistics_collector	Remove unnecessary build dependency on std_msgs.
+libyaml_vendor	Remove a warning message.
+lifecycle_msgs	lifecycle_msgs: remove non-ASCII chars from field comments
+mcap_vendor	fix: minor issues
+pybind11_vendor	Rename patch file for history continuity.
+python_qt_binding	Remove pyqt from default binding order for macOS
+quality_of_service_demo_py	Use non-deprecated rclpy import.
+rcl	remove duplicate packages in find_package and reorder
+rclcpp	Remove deprecated header
+rclcpp	Remove templating on to_rcl_subscription_options
+rclcpp	Remove unused on_parameters_set_callback\_
+rclcpp	Drop wrong template specialization
+rclcpp_components	use unique ptr and remove unuseful container
+rclpy	ServerGoalHandle should be destroyed before removing.
+rclpy	Document rclpy.utilities.remove_ros_args
+rclpy	remove feedback callback when the goal has been completed.
+rcpputils	require C++17 and deprecate the rcppmath namespace
+rcutils	Remove deprecated header get_env.h
+rcutils	Remove unnecessary IS_OUTPUT_COLORIZED macro.
+rcutils	Rename logging internal structures to use our new convention.
+rmw	Remove unused test_loaned_message_sequence.cpp
+rmw_fastrtps_cpp	Remove rosidl_cmake dependency
+rmw_fastrtps_shared_cpp	Remove duplicated code
+ros2bag	Renamed --topics-regex to --regex and -e in Player class to be consistent with Recorder
+ros2cli_test_interfaces	Remove action_msgs dependency
+ros2component	Remove unused arguments from ros2 component types.
+ros2param	remove deprecated options
+ros2topic	remove deprecated options
+rosbag2_cpp	Remove explicit sqlite3 from code
+rosbag2_cpp	Delete obsolete compression_options.cpp from rosbag2_cpp
+rosbag2_cpp	Remove deprecated rosbag2_cpp/storage_options.hpp, for post-Humble releases
+rosbag2_examples_py	Add API samples for Python [rebased]
+rosbag2_performance_benchmarking	Remove explicit sqlite3 from code
+rosbag2_py	Remove explicit sqlite3 from code
+rosbag2_py	Renamed --topics-regex to --regex and -e in Player class to be consistent with Recorder
+rosbag2_storage	Remove explicit sqlite3 from code
+rosbag2_storage	Remove YAML_CPP_DLL define
+rosbag2_storage	Renamed --topics-regex to --regex and -e in Player class to be consistent with Recorder
+rosbag2_storage_mcap	rename test_fixture_interfaces package to testdata
+rosbag2_storage_mcap	fix: minor issues
+rosbag2_storage_sqlite3	Remove sqlite3-specific info from main README, make it more storage agnostic and point to plugin-specific README
+rosbag2_storage_sqlite3	Renamed --topics-regex to --regex and -e in Player class to be consistent with Recorder
+rosbag2_transport	Remove explicit sqlite3 from code
+rosbag2_transport	Renamed --topics-regex to --regex and -e in Player class to be consistent with Recorder
+rosidl_cmake	Move rosidl_cmake Python module to a new package rosidl_pycommon
+rosidl_core_generators	Add generators and runtime configuration packages
+rosidl_core_runtime	Add generators and runtime configuration packages
+rosidl_dynamic_typesupport_fastrtps	Remove more unnecessary semicolons
+rosidl_dynamic_typesupport_fastrtps	Remove unnecessary semicolons.
+rosidl_generator_c	Move rosidl_cmake Python module to a new package rosidl_pycommon
+rosidl_generator_cpp	Move rosidl_cmake Python module to a new package rosidl_pycommon
+rosidl_generator_py	Remove stray numpy import
+rosidl_pycommon	Move rosidl_cmake Python module to a new package rosidl_pycommon
+rosidl_typesupport_introspection_c	Move rosidl_cmake Python module to a new package rosidl_pycommon
+rosidl_typesupport_introspection_cpp	Move rosidl_cmake Python module to a new package rosidl_pycommon
+rqt_bag	Use rosbag2_py.reader for all message queries, remove sqlite3 direct usage
+rqt_graph	Remove repeated prefixes from buttons
+rqt_publisher	Delete sync to foxy-devel workflow
+rqt_topic	Fix removal of topics while they are being monitored.
+rviz_common	Remove YAML_CPP_DLL define
+rviz_default_plugins	Delete frame_locked_markers when reusing marker
+rviz_ogre_vendor	Remove broken rviz_ogre_vendor::RenderSystem_GL target
+sensor_msgs_py	Remove reference to old implementation
+test_communication	Revert "Replace deprecated spin_until_future_complete with spin_until_complete
+test_communication	Replace deprecated spin_until_future_complete with spin_until_complete
+test_quality_of_service	Remove Werror from test_quality_of_service.
+test_quality_of_service	Revert "Replace deprecated spin_until_future_complete with spin_until_complete
+test_quality_of_service	Replace deprecated spin_until_future_complete with spin_until_complete
+test_rclcpp	Revert "Replace deprecated spin_until_future_complete with spin_until_complete
+test_rclcpp	Replace deprecated spin_until_future_complete with spin_until_complete
+tf2_msgs	Remove action_msgs dependency
+tracetools_launch	Remove deprecated context_names parameter
+tracetools_trace	Remove deprecated context_names parameter
+turtlesim	Remove the range constraints from the holonomic parameter.

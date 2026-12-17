@@ -1,0 +1,543 @@
+action_msgs	Fix cmake deprecation
+action_tutorials_cpp	Uniform CMAKE min VERSION
+action_tutorials_py	fix setuptools deprecations
+ament_clang_format	Drop setuptools from install_requires
+ament_clang_format	fix setuptools deprecations
+ament_clang_tidy	Drop setuptools from install_requires
+ament_clang_tidy	fix setuptools deprecations
+ament_cmake	Removed deprecated ament_cmake_export_interfaces package
+ament_cmake_clang_format	Fix cmake deprecation
+ament_cmake_clang_tidy	Fix cmake deprecation
+ament_cmake_copyright	Fix cmake deprecation
+ament_cmake_core	Remove unused AMENT_CMAKE_ENVIRONMENT_GENERATION option
+ament_cmake_cppcheck	Fix cmake deprecation
+ament_cmake_cpplint	Fix cmake deprecation
+ament_cmake_flake8	Fix cmake deprecation
+ament_cmake_gen_version_h	Removed deprecated function ament_cmake_gen_version_h
+ament_cmake_lint_cmake	Fix cmake deprecation
+ament_cmake_mypy	Fix cmake deprecation
+ament_cmake_pclint	Fix cmake deprecation
+ament_cmake_pep257	Fix cmake deprecation
+ament_cmake_pycodestyle	Fix cmake deprecation
+ament_cmake_pyflakes	Fix cmake deprecation
+ament_cmake_ros	fix cmake deprecation
+ament_cmake_ros_core	fix cmake deprecation
+ament_cmake_target_dependencies	Revert "Revert "Removed deprecated function ament_cmake_target_dependencies (…"
+ament_cmake_target_dependencies	Revert "Removed deprecated function ament_cmake_target_dependencies"
+ament_cmake_target_dependencies	Removed deprecated function ament_cmake_target_dependencies
+ament_cmake_uncrustify	Fix cmake deprecation
+ament_cmake_xmllint	Fix cmake deprecation
+ament_copyright	Drop setuptools from install_requires
+ament_copyright	Remove ``importlib_metadata``
+ament_copyright	Remove invalid license template.
+ament_copyright	fix setuptools deprecations
+ament_cppcheck	Drop setuptools from install_requires
+ament_cppcheck	fix setuptools deprecations
+ament_cpplint	Drop setuptools from install_requires
+ament_cpplint	fix setuptools deprecations
+ament_flake8	Drop setuptools from install_requires
+ament_flake8	Drop dependency on python3-flake8-docstrings
+ament_flake8	fix setuptools deprecations
+ament_index_cpp	Fix CMake deprecation
+ament_index_python	fix setuptools deprecations
+ament_lint	Drop setuptools from install_requires
+ament_lint	fix setuptools deprecations
+ament_lint_auto	Fix cmake deprecation
+ament_lint_cmake	Drop setuptools from install_requires
+ament_lint_cmake	fix setuptools deprecations
+ament_lint_common	Fix cmake deprecation
+ament_mypy	Drop setuptools from install_requires
+ament_mypy	fix setuptools deprecations
+ament_package	Remove unneeded deps
+ament_package	fix setuptools deprecations
+ament_pclint	Drop setuptools from install_requires
+ament_pclint	fix setuptools deprecation
+ament_pclint	fix setuptools deprecations
+ament_pep257	Drop setuptools from install_requires
+ament_pep257	fix setuptools deprecations
+ament_pycodestyle	Drop setuptools from install_requires
+ament_pycodestyle	fix setuptools deprecations
+ament_pyflakes	Drop setuptools from install_requires
+ament_pyflakes	fix setuptools deprecations
+ament_uncrustify	Drop setuptools from install_requires
+ament_uncrustify	Revert "Removed uncrustify_vendor
+ament_uncrustify	Removed uncrustify_vendor
+ament_uncrustify	fix setuptools deprecations
+ament_xmllint	Drop setuptools from install_requires
+ament_xmllint	fix setuptools deprecations
+builtin_interfaces	Fix cmake deprecation
+camera_calibration_parsers	Delete camera_calibration_parsers/setup.py
+camera_calibration_parsers	Fix cmake deprecation
+camera_info_manager	Updated deprecated ament_index_cpp API
+camera_info_manager	Deprecated rmw_qos_profile_t in favour of rclcpp::QoS
+camera_info_manager	Fix cmake deprecation
+camera_info_manager_py	fix setuptools deprecation
+class_loader	Remove ament_cmake_ros dependency
+class_loader	Remove CODEOWNERS and mirror-rolling-to-main workflow
+common_interfaces	Fix CMAKE deprecation
+common_interfaces	Removed deprecated actionlib_msgs
+composition_interfaces	Fix cmake deprecation
+console_bridge_vendor	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+demo_nodes_cpp_native	Removed outdated TODO
+demo_nodes_py	Fix deprecated RcutilsLogger::warn() usage in LoggerServiceNode
+demo_nodes_py	fix setuptools deprecations
+diagnostic_msgs	Fix CMAKE deprecation
+domain_coordinator	fix setuptools deprecations
+dummy_map_server	get rid of deprecated rclcpp::spin_some().
+dummy_map_server	Uniform CMAKE min VERSION
+dummy_robot_bringup	Uniform CMAKE min VERSION
+dummy_sensors	get rid of deprecated rclcpp::spin_some().
+dummy_sensors	Uniform CMAKE min VERSION
+eigen3_cmake_module	fix cmake deprecation
+eigen3_cmake_module	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+example_interfaces	fix cmake deprecation
+example_interfaces	Remove .github/ISSUE_TEMPLATE.md (old version of templates)
+example_interfaces	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+examples_rclcpp_async_client	Fix CMAKE deprecation
+examples_rclcpp_cbg_executor	Fix CMAKE deprecation
+examples_rclcpp_minimal_action_client	get rid of deprecated rclcpp::spin_some().
+examples_rclcpp_minimal_action_client	Fix CMAKE deprecation
+examples_rclcpp_minimal_action_server	Fix CMAKE deprecation
+examples_rclcpp_minimal_client	Fix CMAKE deprecation
+examples_rclcpp_minimal_composition	Fix CMAKE deprecation
+examples_rclcpp_minimal_publisher	get rid of deprecated rclcpp::spin_some().
+examples_rclcpp_minimal_publisher	Fix CMAKE deprecation
+examples_rclcpp_minimal_service	Fix CMAKE deprecation
+examples_rclcpp_minimal_subscriber	Fix CMAKE deprecation
+examples_rclcpp_minimal_timer	Fix CMAKE deprecation
+examples_rclcpp_multithreaded_executor	Fix CMAKE deprecation
+examples_rclcpp_wait_set	Fix CMAKE deprecation
+examples_rclpy_executors	Fix setuptools deprecations
+examples_rclpy_guard_conditions	Fix setuptools deprecations
+examples_rclpy_minimal_action_client	Fix setuptools deprecations
+examples_rclpy_minimal_action_server	Fix setuptools deprecations
+examples_rclpy_minimal_client	Fix setuptools deprecations
+examples_rclpy_minimal_publisher	Fix setuptools deprecations
+examples_rclpy_minimal_service	Fix setuptools deprecations
+examples_rclpy_minimal_subscriber	Fix setuptools deprecations
+examples_rclpy_pointcloud_publisher	Fix setuptools deprecations
+examples_tf2_py	Fix Setuptools deprecations
+foonathan_memory_vendor	Remove installer CMake patches (#75)
+geometry_msgs	Fix CMAKE deprecation
+geometry_msgs	Removed deprecated geometry_msgs/Pose2d
+gmock_vendor	Deprecate gtest_vendor and gmock_vendor
+gtest_vendor	Deprecate gtest_vendor and gmock_vendor
+gz_cmake_vendor	Jetty support: bump to 5.0.0, fix package names
+gz_math_vendor	Jetty support: bump to 9.0.0, fix package names
+gz_utils_vendor	Jetty support: bump to 4.0.0, fix package names
+image_common	Fix cmake deprecation
+image_transport	Removed clang warning
+image_transport	Deprecated rmw_qos_profile_t in favour of rclcpp::QoS
+image_transport	Removed deprecated code
+image_transport	Fix cmake deprecation
+image_transport	Remove windows warnings
+interactive_markers	fix cmake deprecation
+kdl_parser	Removed kdl vendor dependency
+kdl_parser	Remove kdl_parser_py.
+keyboard_handler	fix cmake deprecation
+laser_geometry	fix cmake deprecation
+laser_geometry	Remove hard-coded eigen3 header path for linux hosts
+launch	Remove importlib metadata
+launch	Remove LaunchDescriptionArgument
+launch_ros	remove importlib
+launch_ros	fix setuptools deprecations
+launch_testing_ament_cmake	Fix CMake deprecation
+launch_testing_examples	Fix setuptools deprecations
+launch_testing_ros	fix setuptools deprecations
+libstatistics_collector	fix cmake deprecation
+libyaml_vendor	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+lifecycle_msgs	Fix cmake deprecation
+lifecycle_py	fix setuptools deprecations
+map_msgs	fix cmake deprecation
+mcap_vendor	Remove lz4 vendor package
+mcap_vendor	Fix CMAKE deprecation
+message_filters	Cleanup headers and removed deadcode
+message_filters	Removed dead code
+message_filters	Tutorials minor fixers: Replace the TODOs with the actual links to other tutorials as required. Rename Approximate-Tyme tutorial to Approximate-Time
+message_filters	remove setup.py
+message_filters	get rid of deprecated rclcpp::spin_some().
+message_filters	fix cmake deprecation
+message_filters	Removed missing pragma
+message_filters	Removed Subscriber deprecation
+message_filters	Removed deprecated headers
+message_filters	Docs - Remove C++ implementation limit of 9 channels
+mimick_vendor	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+nav_msgs	Fix CMAKE deprecation
+osrf_testing_tools_cpp	fix cmake deprecation
+pendulum_control	get rid of deprecated rclcpp::spin_some().
+performance_test_fixture	fix cmake deprecation
+performance_test_fixture	Remove CODEOWNERS and mirror-rolling-to-main workflow.
+pluginlib	Updated deprecated ament_index_cpp API
+pluginlib	Removed tinyxml2_vendor dependency
+point_cloud_transport	Removed outdated comment
+point_cloud_transport	Deprecated rmw_qos_profile_t
+python_qt_binding	Remove qt6-base-dev from package.xml
+python_qt_binding	fix setuptools deprecation
+python_qt_binding	fix cmake deprecation
+python_qt_binding	Remove the mirror-rolling-to-main workflow
+python_qt_binding	Remove CODEOWNERS
+qt_dotgraph	Fix setupTools deprecations
+qt_gui	Fix cmake deprecations
+qt_gui_app	Fix cmake deprecations
+qt_gui_core	Fix cmake deprecations
+qt_gui_cpp	remove unsued setup.py
+qt_gui_cpp	Removed tinyxml2_vendor dependency
+qt_gui_cpp	Fix cmake deprecations
+qt_gui_cpp	Removed deprecated headers
+qt_gui_py_common	remove unsued setup.py
+qt_gui_py_common	Fix cmake deprecations
+quality_of_service_demo_cpp	Uniform CMAKE min VERSION
+quality_of_service_demo_py	fix setuptools deprecations
+rcl	Remove clang warnings
+rcl	Remove the check for content filter support at the RCL layer
+rcl	Remove default from switch with enum, so that compiler warns.
+rcl	Fix Cmake deprecation
+rcl	remove unnecessary test_with_localhost_only.
+rcl	Removed unused nondefault_qos_profile
+rcl	Removed unused functions
+rcl	remove rcl_qos_profile_rosout_default.
+rcl	remove rmw_connext from test.
+rcl_action	Fix Cmake deprecation
+rcl_interfaces	Fix cmake deprecation
+rcl_lifecycle	Fix Cmake deprecation
+rcl_logging_interface	Fix cmake deprecation
+rcl_logging_noop	Fix cmake deprecation
+rcl_logging_spdlog	Fix cmake deprecation
+rcl_yaml_param_parser	Remove clang warnings
+rcl_yaml_param_parser	Remove default from switch with enum, so that compiler warns.
+rcl_yaml_param_parser	Fix Cmake deprecation
+rclcpp	feat: Switch to c++20 and remove resulting compile warnings
+rclcpp	Remove warnings on tests
+rclcpp	Remove comment about removed StaticSingleThreadedExecutor
+rclcpp	remove duplicate test cases in TestAnySubscriptionCallback::is_serialized_message_callback
+rclcpp	remove default: so that compiler can detect the missing case.
+rclcpp	remove test_static_executor_entities_collector.cpp
+rclcpp	Deprecate the shared_ptr<MessageT> subscription callback signatures
+rclcpp	Updated deprecated ament_index_cpp API
+rclcpp	remove I/O from signal handler.
+rclcpp	Removed warning
+rclcpp	deprecate rclcpp::spin_some and rclcpp::spin_all
+rclcpp	Remove comment about now-removed StaticSingleThreadedExecutor
+rclcpp	fix: Don't deadlock if removing shutdown callbacks in a shutdown callback
+rclcpp	Removed warning test_qos
+rclcpp	remove get_notify_guard_condition from NodeBaseInterface.
+rclcpp	Removed deprecated StaticSingleThreadedExecutor
+rclcpp	Removed deprecated rcpputils Path
+rclcpp	Removed deprecated cancel_sleep_or_wait
+rclcpp	Removed clang warnings
+rclcpp_action	remove default: so that compiler can detect the missing case.
+rclcpp_action	deprecate rclcpp::spin_some and rclcpp::spin_all
+rclcpp_action	fix cmake deprecation
+rclcpp_components	Updated deprecated ament_index_cpp API
+rclcpp_components	fix cmake deprecation
+rclcpp_lifecycle	deprecate rclcpp::spin_some and rclcpp::spin_all
+rclcpp_lifecycle	fix cmake deprecation
+rclpy	Fix more test typings and remove unused type aliases
+rclpy	Drop invalid waitables from wait set
+rclpy	Remove default from switch with enum, so that compiler warns.
+rclpy	Remove accidental tuple
+rclpy	Remove duplicate future handling from send_goal_async
+rclpy	remove unused 'param_type'
+rclpy	Fix msbuild warnings on ``operator==`` deprecation for pybind11 >=2.2
+rclpy	remove all deprecated classes and methods
+rclpy	[rclpy] Fix spin() incorrectly removing node from executor if already attached
+rcpputils	Remove -Werror from Clang compile options
+rcpputils	Remove unnecessary dependencies from rcpputils.
+rcpputils	fix cmake deprecation
+rcpputils	Removed deprecated path
+rcutils	Remove ATOMIC_VAR_INIT
+rcutils	Remove ``ament_export_link_flags()`` for atomic operations
+rcutils	remove default: so that compiler can detect the missing case.
+resource_retriever	Removed python2 code
+resource_retriever	Delete resource_retriever/setup.py
+resource_retriever	Updated deprecated ament_index_cpp API
+resource_retriever	removed libcurl_vendor package
+resource_retriever	Removed deprecated code
+resource_retriever	Removed windows warnings
+rmw	Remove default from switch with enum, so that compiler warns.
+rmw_connextdds	Remove default from switch with enum to enable compiler warnings
+rmw_connextdds	fix: remove superflous ``buildtool_export_depend``
+rmw_connextdds	Fix cmake deprecation
+rmw_connextdds_common	Add variable ``RMW_CONNEXT_USER_TOPICS_PUBLISH_MODE`` and deprecate ``RMW_CONNEXT_USE_DEFAULT_PUBLISH_MODE``
+rmw_connextdds_common	Remove deprecated security properties and use new ones
+rmw_connextdds_common	Remove default from switch with enum to enable compiler warnings
+rmw_connextdds_common	Remove superfluous ``buildtool_export_depend``
+rmw_connextdds_common	[rmw_connextdds_common]: Remove <member_of_group>rosidl_interface_packages
+rmw_connextdds_common	Fix cmake deprecation
+rmw_connextdds_common	Removed warning
+rmw_connextddsmicro	Remove default from switch with enum to enable compiler warnings
+rmw_connextddsmicro	Remove superfluous ``buildtool_export_depend``
+rmw_connextddsmicro	Fix cmake deprecation
+rmw_cyclonedds_cpp	Remove defaults to trigger proper warnings
+rmw_dds_common	Remove deprecated GraphCache methods without type hash
+rmw_dds_common	Remove deprecated security utilities
+rmw_fastrtps_cpp	Remove warning when compiling with ``lcang``
+rmw_fastrtps_cpp	fix: remove superflous buildtool_export_depend.
+rmw_fastrtps_cpp	fix cmake deprecation
+rmw_fastrtps_dynamic_cpp	fix: remove superflous buildtool_export_depend.
+rmw_fastrtps_dynamic_cpp	fix cmake deprecation
+rmw_fastrtps_shared_cpp	fix: remove superflous buildtool_export_depend.
+rmw_fastrtps_shared_cpp	fix cmake deprecation
+rmw_implementation	Updated deprecated ament_index_cpp API
+rmw_implementation	fix cmake deprecation
+rmw_test_fixture	fix cmake deprecation
+rmw_test_fixture_implementation	Drop dependency group dependency on test fixtures
+rmw_test_fixture_implementation	fix cmake deprecation
+rmw_test_fixture_implementation	Removed clang warnings
+rmw_zenoh_cpp	Update deprecated ``ament_index_cpp`` API
+rmw_zenoh_cpp	Remove ``default`` from switch with enum to enable compiler warnings
+rmw_zenoh_cpp	Remove the extra copy on the publisher side
+robot_state_publisher	Removed tf2_ros warning
+robot_state_publisher	fix cmake deprecation
+robot_state_publisher	Removed orocos kdl vendor dependency
+robot_state_publisher	Removed warnings in geometry2
+robot_state_publisher	Replace deprecated tf2_ros headers
+robot_state_publisher	Removed deprecated command-line argument
+ros2action	fix setuptools deprecations
+ros2action	remove unnecessary '/' from ros2 action info.
+ros2bag	Remove deprecated arguments and options from ``ros2bag``
+ros2bag	Add ``input_serialization_format`` and ``output_serialization_format`` to ``RecordOptions``, deprecating ``rmw_serialization_format``
+ros2bag	Fix setuptools deprecations
+ros2cli	fix deprecated warning for action graph APIs.
+ros2cli	Remove importlib packages
+ros2cli	fix setuptools deprecations
+ros2cli	remove add_subparsers from ros2cli.
+ros2cli_test_interfaces	fix cmake deprecation
+ros2component	fix setuptools deprecations
+ros2doctor	Remove importlib packages
+ros2doctor	fix setuptools deprecations
+ros2interface	fix setuptools deprecations
+ros2launch	fix setuptools deprecations
+ros2lifecycle	fix setuptools deprecations
+ros2lifecycle_test_fixtures	fix cmake deprecation
+ros2multicast	fix setuptools deprecations
+ros2node	fix setuptools deprecations
+ros2param	fix setuptools deprecations
+ros2pkg	Remove "rclrs" duplicate dependency
+ros2pkg	Remove importlib packages
+ros2pkg	fix cmake deprecation
+ros2pkg	fix setuptools deprecations
+ros2run	fix setuptools deprecations
+ros2service	fix setuptools deprecations
+ros2test	fix setuptools deprecations
+ros2topic	fix setuptools deprecations
+ros2trace	fix setuptools deprecation
+ros_environment	fix cmake deprecation
+ros_environment	Remove CODEOWNERS.
+ros_testing	fix cmake deprecation
+rosbag2	Fix CMAKE deprecation
+rosbag2_compression	Fix CMAKE deprecation
+rosbag2_compression	Introduce new ``BaseWriteInterface`` methods ``write_messages`` and ``write_message`` to provide operation status, deprecating old write APIs
+rosbag2_compression	Bugfix: ``ros2 bag convert`` dropping messages with compression mode message
+rosbag2_compression_zstd	Fix CMAKE deprecation
+rosbag2_cpp	Removed clang warning
+rosbag2_cpp	Update deprecated ament_index_cpp API
+rosbag2_cpp	Fix CMAKE deprecation
+rosbag2_cpp	Introduce new ``BaseWriteInterface`` methods ``write_messages`` and ``write_message`` to provide operation status, deprecating old write APIs
+rosbag2_examples_cpp	Fix CMAKE deprecation
+rosbag2_examples_py	Fix setuptools deprecation by removing ``tests_require``
+rosbag2_interfaces	Fix CMAKE deprecation
+rosbag2_performance_benchmarking	Remove unnecessary dependencies on ``yaml_cpp_vendor``
+rosbag2_performance_benchmarking	Fix CMAKE deprecation
+rosbag2_performance_benchmarking_msgs	Fix CMAKE deprecation
+rosbag2_py	Add ``input_serialization_format`` and ``output_serialization_format`` to ``RecordOptions``, deprecating ``rmw_serialization_format``
+rosbag2_py	Bugfix: ``ros2 bag convert`` dropping messages with compression mode message
+rosbag2_storage	Fix CMAKE deprecation
+rosbag2_storage	Introduce new ``BaseWriteInterface`` methods ``write_messages`` and ``write_message`` to provide operation status, deprecating old write APIs
+rosbag2_storage_default_plugins	Fix CMAKE deprecation
+rosbag2_storage_mcap	Remove unnecessary dependencies on ``yaml_cpp_vendor``
+rosbag2_storage_mcap	Fix CMAKE deprecation
+rosbag2_storage_mcap	Introduce new ``BaseWriteInterface`` methods ``write_messages`` and ``write_message`` to provide operation status, deprecating old write APIs
+rosbag2_storage_sqlite3	Remove sqlite3_vendor
+rosbag2_storage_sqlite3	Fix CMAKE deprecation
+rosbag2_storage_sqlite3	Introduce new ``BaseWriteInterface`` methods ``write_messages`` and ``write_message`` to provide operation status, deprecating old write APIs
+rosbag2_test_common	Fix CMAKE deprecation
+rosbag2_test_msgdefs	Fix CMAKE deprecation
+rosbag2_tests	Add ``input_serialization_format`` and ``output_serialization_format`` to ``RecordOptions``, deprecating ``rmw_serialization_format``
+rosbag2_tests	Fix CMAKE deprecation
+rosbag2_tests	Introduce new ``BaseWriteInterface`` methods ``write_messages`` and ``write_message`` to provide operation status, deprecating old write APIs
+rosbag2_transport	Remove unnecessary dependencies on ``yaml_cpp_vendor``
+rosbag2_transport	Add ``input_serialization_format`` and ``output_serialization_format`` to ``RecordOptions``, deprecating ``rmw_serialization_format``
+rosbag2_transport	Fix CMAKE deprecation
+rosbag2_transport	Bugfix: ``ros2 bag convert`` dropping messages with compression mode message
+rosgraph_msgs	Fix cmake deprecation
+rosidl_cli	remove importlib-metadata
+rosidl_cli	fix setuptools deprecations
+rosidl_cmake	remove deprecated rosidl_target_interfaces.
+rosidl_cmake	fix cmake <3.10 deprecation
+rosidl_core_generators	fix cmake deprecation
+rosidl_core_runtime	fix cmake deprecation
+rosidl_default_generators	fix cmake deprecation
+rosidl_default_runtime	fix cmake deprecation
+rosidl_generator_cpp	Removed deprecated methods
+rosidl_generator_py	Add DEPENDS_EXPLICIT_ONLY to remove implicit dependencies
+rosidl_generator_py	Deprecate using set for container based input
+rosidl_generator_py	remove second call
+rosidl_generator_py	Remove NoReturn for now
+rosidl_generator_rs	fix(rosidl_generator_rs_generate_interfaces): Remove poisoning of global CMAKE_SHARED_LINKER_FLAGS variable (#22)
+rosidl_generator_rs	fix: add str.removesuffix() backport for Python < 3.9 (RHEL 8)
+rosidl_generator_rs	fix cmake deprecation
+rosidl_generator_rs	clean up changelog. Removed rosidl_runtime_rs as a dependency
+rosidl_generator_tests	fix cmake <3.10 deprecation
+rosidl_generator_type_description	Add DEPENDS_EXPLICIT_ONLY to remove implicit dependencies
+rosidl_parser	fix cmake <3.10 deprecation
+rosidl_pycommon	fix setuptools deprecation
+rosidl_runtime_c	fix cmake <3.10 deprecation
+rosidl_runtime_cpp	fix cmake <3.10 deprecation
+rosidl_runtime_py	fix setuptools deprecations
+rosidl_typesupport_c	Add DEPENDS_EXPLICIT_ONLY to remove implicit dependencies
+rosidl_typesupport_cpp	Add DEPENDS_EXPLICIT_ONLY to remove implicit dependencies
+rosidl_typesupport_cpp	Remove deprecated rosidl_typesupport_cpp/type_support_map.h
+rosidl_typesupport_fastrtps_c	Removed deprecated code
+rosidl_typesupport_fastrtps_c	fix cmake deprecation
+rosidl_typesupport_fastrtps_cpp	Add DEPENDS_EXPLICIT_ONLY to remove implicit dependencies
+rosidl_typesupport_fastrtps_cpp	Removed deprecated code
+rosidl_typesupport_fastrtps_cpp	fix cmake deprecation
+rosidl_typesupport_interface	fix cmake <3.10 deprecation
+rosidl_typesupport_introspection_c	Add DEPENDS_EXPLICIT_ONLY to remove implicit dependencies
+rosidl_typesupport_introspection_cpp	Add DEPENDS_EXPLICIT_ONLY to remove implicit dependencies
+rosidl_typesupport_introspection_tests	fix cmake <3.10 deprecation
+rpyutils	fix setuptools deprecations
+rqt	fix setuptools deprecations
+rqt_action	fix setuptools deprecations
+rqt_action	Remove CODEOWNERS and mirror-rolling-to-main workflow
+rqt_bag	fix setuptools deprecations
+rqt_bag_plugins	fix setuptools deprecations
+rqt_console	remove residual imports in colored output test-file
+rqt_console	remove residual imports
+rqt_console	fix setuptools deprecations
+rqt_graph	Remove rqt_graph script.
+rqt_graph	fix setuptools deprecations
+rqt_gui	Fix setupTools deprecations
+rqt_gui_cpp	Removed deprecated header
+rqt_gui_py	Fix setupTools deprecations
+rqt_msg	fix setuptools deprecations
+rqt_msg	Remove CODEOWNERS
+rqt_plot	fix setuptools deprecations
+rqt_publisher	fix setuptools deprecations
+rqt_py_console	fix setuptools deprecations
+rqt_reconfigure	fix setuptools deprecation
+rqt_reconfigure	Remove CODEOWNERS
+rqt_service_caller	fix setuptools deprecations
+rqt_shell	Fix setuptools deprecation
+rqt_srv	fix setuptools deprecations
+rqt_srv	Remove CODEOWNERS
+rqt_topic	fix setuptools deprecations
+rti_connext_dds_cmake_module	Fix cmake deprecation
+rttest	cleanups and removed dead code
+rttest	Fix cmake deprecation
+rviz2	get rid of deprecated rclcpp::spin_some()
+rviz_common	Removed Qt6 warnings
+rviz_common	Remove warnings
+rviz_common	Updated deprecated ament_index_cpp API
+rviz_common	Cleanup deprecated code
+rviz_common	Removed support for yaml-cpp lower than 0.5
+rviz_common	Removed duplicated forward class declaration
+rviz_common	Removed tinyxml2_vendor dependency
+rviz_common	Removed deprecation warning in tf2
+rviz_common	Removed deprecations
+rviz_common	Deprecates update(float, float) methods and provides update(std::chrono::duration, std::chrono::duration) replacements.
+rviz_common	Replace deprecated tf2_ros headers
+rviz_common	Remove redundant check
+rviz_common	Fix panel deletion
+rviz_default_plugins	Removed Qt6 warnings
+rviz_default_plugins	Remove redundant compilation of test fixtures
+rviz_default_plugins	Updated deprecated ament_index_cpp API
+rviz_default_plugins	Removed already done TODO
+rviz_default_plugins	Removed tf2 warning
+rviz_default_plugins	Removed deprecation warning in tf2
+rviz_default_plugins	Replace deprecated tf2_ros headers
+rviz_default_plugins	fix deprecated include
+rviz_default_plugins	Fixed deprecation warning on point_cloud_transport: rmw_qos_profile_t
+rviz_default_plugins	Removed point_cloud_transport deprecation
+rviz_default_plugins	Frame view controller: Removed warnings
+rviz_default_plugins	Removed unused headers from resouce retriever
+rviz_ogre_vendor	Add patch to remove ``binary_function``
+rviz_ogre_vendor	Remove vendoring freetype and zlib on Windows
+rviz_rendering	Updated deprecated ament_index_cpp API
+rviz_rendering	Removed unused files
+rviz_rendering	Removed assimp vendor package
+rviz_rendering	Removed windows warning
+rviz_rendering	Removed unused headers from resouce retriever
+rviz_rendering	Removed Windows warnings
+rviz_rendering_tests	Updated deprecated ament_index_cpp API
+rviz_visual_testing_framework	Removed deprecation warning in tf2
+rviz_visual_testing_framework	Replace deprecated tf2_ros headers
+sensor_msgs	Fix CMAKE deprecation
+sensor_msgs_py	fix setuptools deprecation
+service_msgs	Fix cmake deprecation
+shape_msgs	Fix CMAKE deprecation
+spdlog_vendor	Remove CODEOWNERS and mirror-rolling-to-master.
+sros2	Remove importlib
+sros2	Timezone aware datetimes + remove hack from `#209 <https://github.com/ros2/sros2/issues/209>`__
+sros2	fix setuptools deprecations
+statistics_msgs	Fix cmake deprecation
+std_msgs	Fix CMAKE deprecation
+std_srvs	Fix CMAKE deprecation
+stereo_msgs	Fix CMAKE deprecation
+tango_icons_vendor	fix cmake deprecation
+tango_icons_vendor	Remove the mirror-rolling-to-master workflow
+tango_icons_vendor	Remove CODEOWNERS
+test_cli	fix CMAKE deprecation
+test_cli_remapping	fix CMAKE deprecation
+test_communication	get rid of deprecated rclcpp::spin_some().
+test_communication	fix CMAKE deprecation
+test_communication	Remove use of ament_target_dependencies
+test_interface_files	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+test_launch_ros	fix setuptools deprecations
+test_launch_testing	Fix CMake deprecation
+test_msgs	Fix cmake deprecation
+test_osrf_testing_tools_cpp	fix cmake deprecation
+test_quality_of_service	fix CMAKE deprecation
+test_rclcpp	get rid of deprecated rclcpp::spin_some().
+test_rclcpp	fix CMAKE deprecation
+test_rmw_implementation	fix cmake deprecation
+test_ros2trace	fix setuptools deprecation
+test_security	fix CMAKE deprecation
+test_tracetools_launch	fix setuptools deprecation
+tf2	Removed deprecated headers tf2
+tf2_eigen_kdl	Removed orocos kdl vendor dependency
+tf2_geometry_msgs	Removed orocos kdl vendor dependency
+tf2_kdl	Removed orocos kdl vendor dependency
+tf2_ros	Removed deprecation rclcpp::spin_some(node)
+tf2_ros	ger rid of deprecated rclcpp::spin_some().
+tf2_ros	Remove deprecation warnings
+tf2_ros_py	Fix deprecation warning
+tf2_ros_py	Remove deprecation warnings
+tf2_sensor_msgs	Removed orocos kdl vendor dependency
+tf2_tools	Fix Setuptools deprecations
+tlsf_cpp	cleanups and removed dead code
+tlsf_cpp	fix: Removed AllocatorMemoryStrategy (backport `#140 <https://github.com/ros2/realtime_support/issues/140>`__)
+tlsf_cpp	Remove deprecation warnings
+tlsf_cpp	Fix cmake deprecation
+topic_monitor	fix setuptools deprecations
+tracetools	Removed warning
+tracetools	Removed clang warning
+tracetools_launch	fix setuptools deprecation
+tracetools_read	fix setuptools deprecation
+tracetools_test	fix setuptools deprecation
+tracetools_trace	fix setuptools deprecation
+trajectory_msgs	Fix CMAKE deprecation
+turtlesim	Updated deprecated ament_index_cpp API
+turtlesim	get rid of deprecated rclcpp::spin_some()
+turtlesim_msgs	fix cmake deprecation
+type_description_interfaces	Fix cmake deprecation
+uncrustify_vendor	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+unique_identifier_msgs	fix cmake deprecation
+unique_identifier_msgs	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+urdf	Remove ``urdf_world/types.h`` deprecation
+urdf	Fix CMAKE deprecation
+urdf	Removed tinyxml2_vendor dependency
+urdf_parser_plugin	Remove ``urdf_world/types.h`` deprecation
+urdf_parser_plugin	Fix CMAKE deprecation
+urdfdom	Remove ``urdf_world/types.h`` deprecation
+urdfdom	Removed tinyxml2_vendor dependency
+urdfdom	Removed deprecated code
+urdfdom	Remove ROS 1 workflows and update ROS 2
+urdfdom_headers	fix cmake deprecation
+urdfdom_headers	Remove all dependencies from the package.xml.
+urdfdom_headers	Removed headers, implementation was deprecated and removed
+urdfdom_headers	Remove CODEOWNERS.
+visualization_msgs	Fix CMAKE deprecation
+yaml_cpp_vendor	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+zenoh_security_tools	Removed tinyxml2_vendor dependency

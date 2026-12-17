@@ -1,0 +1,465 @@
+# remove all deprecated classes and methods (merged 2025-05-09 into rolling)
+this PR removes all deprecated classes, enums, and methods all together for next turtle-L release.
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/ros2/rclpy/pull/1456 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.
+=== rclpy/rclpy/action/server.py
+@@ -367,7 +367,7 @@ async def _execute_goal_request(
+             # Catch the exception here and go on so we don't crash.
+             self._handle.send_goal_response(request_header, response_msg)
+         except RCLError:
+-            self._logger.warn('Failed to send goal response (the client may have gone away)')
++            self._logger.warning('Failed to send goal response (the client may have gone away)')
+             return
+ 
+         if not accepted:
+@@ -457,7 +457,7 @@ async def _execute_cancel_request(
+             # Catch the exception here and go on so we don't crash.
+             self._handle.send_cancel_response(request_header, cancel_response)
+         except RCLError:
+-            self._logger.warn('Failed to send cancel response (the client may have gone away)')
++            self._logger.warning('Failed to send cancel response (the client may have gone away)')
+ 
+     async def _execute_get_result_request(
+         self,
+@@ -472,7 +472,7 @@ async def _execute_get_result_request(
+         # If no goal with the requested ID exists, then return UNKNOWN status
+         # or the goal with the requested ID has been already expired
+         if bytes(goal_uuid) not in self._goal_handles:
+-            self._logger.warn(
++            self._logger.warning(
+                 'Sending result response for unknown or expired goal ID: {0}'.format(goal_uuid))
+             result_response = self._action_type.Impl.GetResultService.Response()
+             result_response.status = GoalStatus.STATUS_UNKNOWN
+=== rclpy/rclpy/event_handler.py
+@@ -22,7 +22,6 @@
+ from typing import overload
+ from typing import Type
+ from typing import Union
+-import warnings
+ 
+ import rclpy
+ from rclpy.callback_groups import CallbackGroup
+@@ -31,7 +30,6 @@
+ from rclpy.qos import qos_policy_name_from_kind
+ from rclpy.waitable import NumberOfEntities
+ from rclpy.waitable import Waitable
+-from typing_extensions import deprecated
+ from typing_extensions import TypeAlias
+ 
+ 
+@@ -184,16 +182,6 @@ def destroy(self) -> None:
+         self.__event.destroy_when_not_in_use()
+ 
+ 
+-@deprecated('QoSEventHandler foo is deprecated, use EventHandler instead.',
+-            category=DeprecationWarning, stacklevel=2)
+-class QoSEventHandler(EventHandler):
+-
+-    def __init__(self, *args: Any, **kwargs: Any) -> None:
+-        warnings.warn('QoSEventHandler is deprecated, use EventHandler instead.',
+-                      DeprecationWarning, stacklevel=2)
+-        super().__init__(*args, **kwargs)
+-
+-
+ class SubscriptionEventCallbacks:
+     """Container to provide middleware event callbacks for a Subscription."""
+ 
+@@ -254,7 +242,7 @@ def create_event_handlers(
+             # Register default callback when not specified
+             def _default_incompatible_qos_callback(event: QoSRequestedIncompatibleQoSInfo) -> None:
+                 policy_name = qos_policy_name_from_kind(event.last_policy_kind)
+-                logger.warn(
++                logger.warning(
+                     "New publisher discovered on topic '{}', offering incompatible QoS. "
+                     'No messages will be received from it. '
+                     'Last incompatible policy: {}'.format(topic_name, policy_name))
+@@ -290,7 +278,7 @@ def _default_incompatible_qos_callback(event: QoSRequestedIncompatibleQoSInfo) -
+         elif self.use_default_callbacks:
+             # Register default callback when not specified
+             def _default_incompatible_type_callback(event: Any) -> None:
+-                logger.warn(
++                logger.warning(
+                     "Incompatible type on topic '{}', no messages will be sent to it."
+                     .format(topic_name))
+             incompatible_type_callback = _default_incompatible_type_callback
+@@ -379,7 +367,7 @@ def create_event_handlers(
+             # Register default callback when not specified
+             def _default_incompatible_qos_callback(event: QoSRequestedIncompatibleQoSInfo) -> None:
+                 policy_name = qos_policy_name_from_kind(event.last_policy_kind)
+-                logger.warn(
++                logger.warning(
+                     "New subscription discovered on topic '{}', requesting incompatible QoS. "
+                     'No messages will be sent to it. '
+                     'Last incompatible policy: {}'.format(topic_name, policy_name))
+@@ -401,7 +389,7 @@ def _default_incompatible_qos_callback(event: QoSRequestedIncompatibleQoSInfo) -
+         elif self.use_default_callbacks:
+             # Register default callback when not specified
+             def _default_incompatible_type_callback(event: Any) -> None:
+-                logger.warn(
++                logger.warning(
+                     "Incompatible type on topic '{}', no messages will be sent to it."
+                     .format(topic_name))
+             incompatible_type_callback = _default_incompatible_type_callback
+=== rclpy/rclpy/impl/rcutils_logger.py
+@@ -31,7 +31,7 @@
+ from rclpy.clock import Clock
+ from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+ from rclpy.impl.logging_severity import LoggingSeverity
+-from typing_extensions import deprecated, Unpack
++from typing_extensions import Unpack
+ 
+ 
+ SupportedFiltersKeys = Literal['throttle', 'skip_first', 'once']
+@@ -423,15 +423,6 @@ def warning(self, message: str, **kwargs: 'Unpack[LoggingArgs]') -> bool:
+         """Log a message with `WARN` severity via :py:classmethod:RcutilsLogger.log:."""
+         return self.log(message, LoggingSeverity.WARN, **kwargs)
+ 
+-    @deprecated('Deprecated in favor of :py:classmethod:RcutilsLogger.warning:.')
+-    def warn(self, message: str, **kwargs: 'Unpack[LoggingArgs]') -> bool:
+-        """
+-        Log a message with `WARN` severity via :py:classmethod:RcutilsLogger.log:.
+-
+-        Deprecated in favor of :py:classmethod:RcutilsLogger.warning:.
+-        """
+-        return self.warning(message, **kwargs)
+-
+     def error(self, message: str, **kwargs: 'Unpack[LoggingArgs]') -> bool:
+         """Log a message with `ERROR` severity via :py:classmethod:RcutilsLogger.log:."""
+         return self.log(message, LoggingSeverity.ERROR, **kwargs)
+=== rclpy/rclpy/node.py
+@@ -101,7 +101,6 @@
+ from rclpy.validate_parameter_name import validate_parameter_name
+ from rclpy.validate_topic_name import validate_topic_name
+ from rclpy.waitable import Waitable
+-from typing_extensions import deprecated
+ from typing_extensions import TypeAlias
+ 
+ 
+@@ -388,18 +387,6 @@ def declare_parameter(self, name: str, value: Union[AllowableParameterValueT,
+                           ignore_override: bool = False
+                           ) -> Parameter[AllowableParameterValueT]: ...
+ 
+-    @overload
+-    @deprecated('when declaring a parameter only providing its name is deprecated. '
+-                'You have to either:\n'
+-                '\t- Pass a name and a default value different to "PARAMETER NOT SET"'
+-                ' (and optionally a descriptor).\n'
+-                '\t- Pass a name and a parameter type.\n'
+-                '\t- Pass a name and a descriptor with `dynamic_typing=True')
+-    def declare_parameter(self, name: str,
+-                          value: None = None,
+-                          descriptor: None = None,
+-                          ignore_override: bool = False) -> Parameter[Any]: ...
+-
+     @overload
+     def declare_parameter(self, name: str,
+                           value: Union[None, Parameter.Type, ParameterValue] = None,
+@@ -455,29 +442,10 @@ def declare_parameters(
+         ignore_override: bool = False
+     ) -> List[Parameter[Any]]: ...
+ 
+-    @overload
+-    @deprecated('when declaring a parameter only providing its name is deprecated. '
+-                'You have to either:\n'
+-                '\t- Pass a name and a default value different to "PARAMETER NOT SET"'
+-                ' (and optionally a descriptor).\n'
+-                '\t- Pass a name and a parameter type.\n'
+-                '\t- Pass a name and a descriptor with `dynamic_typing=True')
+-    def declare_parameters(
+-        self,
+-        namespace: str,
+-        parameters: Sequence[Union[
+-            Tuple[str],
+-            Tuple[str, ParameterInput],
+-            Tuple[str, ParameterInput, ParameterDescriptor],
+-        ]],
+-        ignore_override: bool = False
+-    ) -> List[Parameter[Any]]: ...
+-
+     def declare_parameters(
+         self,
+         namespace: str,
+         parameters: Union[Sequence[Union[
+-            Tuple[str],
+             Tuple[str, ParameterInput],
+             Tuple[str, ParameterInput, ParameterDescriptor]]],
+                   Sequence[Union[
+@@ -565,15 +533,14 @@ def declare_parameters(
+                 )
+ 
+             if len(parameter_tuple) == 1:
+-                warnings.warn(
++                raise TypeError(
+                     f"when declaring parameter named '{name}', "
+-                    'declaring a parameter only providing its name is deprecated. '
++                    'declaring a parameter only providing its name is not allowed. '
+                     'You have to either:\n'
+                     '\t- Pass a name and a default value different to "PARAMETER NOT SET"'
+                     ' (and optionally a descriptor).\n'
+                     '\t- Pass a name and a parameter type.\n'
+                     '\t- Pass a name and a descriptor with `dynamic_typing=True')
+-                descriptor.dynamic_typing = True
+ 
+             if isinstance(second_arg, Parameter.Type):
+                 if second_arg == Parameter.Type.NOT_SET:
+=== rclpy/rclpy/qos.py
+@@ -13,8 +13,7 @@
+ # limitations under the License.
+ 
+ from enum import Enum, IntEnum
+-from typing import (Any, Callable, Iterable, List, Optional, Tuple, Type,
+-                    TypeVar, Union)
++from typing import (Any, List, Optional, Tuple, TypeVar, Union)
+ import warnings
+ 
+ from rclpy.duration import Duration
+@@ -315,41 +314,6 @@ def short_key(self) -> str:
+ _T = TypeVar('_T', bound=QoSPolicyEnum)
+ 
+ 
+-class _DeprecatedPolicyValueAlias:
+-    """Helper to deprecate a policy value."""
+-
+-    def __init__(self, replacement_name: str, deprecated_name: str) -> None:
+-        self.replacement_name = replacement_name
+-        self.deprecated_name = deprecated_name
+-
+-    def __get__(self, obj: object,
+-                policy_cls: Type[_T]) -> _T:
+-        warnings.warn(
+-            f'{policy_cls.__name__}.{self.deprecated_name} is deprecated. '
+-            f'Use {policy_cls.__name__}.{self.replacement_name} instead.'
+-        )
+-        return policy_cls[self.replacement_name]
+-
+-
+-def _deprecated_policy_value_aliases(pairs: Iterable[Tuple[str, str]]) \
+-                                     -> Callable[[Type[_T]], Type[_T]]:
+-    def decorator(policy_cls: Type[_T]) -> Type[_T]:
+-        for deprecated_name, replacement_name in pairs:
+-            setattr(
+-                policy_cls,
+-                deprecated_name,
+-                _DeprecatedPolicyValueAlias(replacement_name, deprecated_name)
+-            )
+-        return policy_cls
+-    return decorator
+-
+-
+-@_deprecated_policy_value_aliases((
+-    ('RMW_QOS_POLICY_HISTORY_SYSTEM_DEFAULT', 'SYSTEM_DEFAULT'),
+-    ('RMW_QOS_POLICY_HISTORY_KEEP_LAST', 'KEEP_LAST'),
+-    ('RMW_QOS_POLICY_HISTORY_KEEP_ALL', 'KEEP_ALL'),
+-    ('RMW_QOS_POLICY_HISTORY_UNKNOWN', 'UNKNOWN'),
+-))
+ class HistoryPolicy(QoSPolicyEnum):
+     """
+     Enum for QoS History settings.
+@@ -367,12 +331,6 @@ class HistoryPolicy(QoSPolicyEnum):
+ QoSHistoryPolicy: TypeAlias = HistoryPolicy
+ 
+ 
+-@_deprecated_policy_value_aliases((
+-    ('RMW_QOS_POLICY_RELIABILITY_SYSTEM_DEFAULT', 'SYSTEM_DEFAULT'),
+-    ('RMW_QOS_POLICY_RELIABILITY_RELIABLE', 'RELIABLE'),
+-    ('RMW_QOS_POLICY_RELIABILITY_BEST_EFFORT', 'BEST_EFFORT'),
+-    ('RMW_QOS_POLICY_RELIABILITY_UNKNOWN', 'UNKNOWN'),
+-))
+ class ReliabilityPolicy(QoSPolicyEnum):
+     """
+     Enum for QoS Reliability settings.
+@@ -391,12 +349,6 @@ class ReliabilityPolicy(QoSPolicyEnum):
+ QoSReliabilityPolicy: TypeAlias = ReliabilityPolicy
+ 
+ 
+-@_deprecated_policy_value_aliases((
+-    ('RMW_QOS_POLICY_DURABILITY_SYSTEM_DEFAULT', 'SYSTEM_DEFAULT'),
+-    ('RMW_QOS_POLICY_DURABILITY_TRANSIENT_LOCAL', 'TRANSIENT_LOCAL'),
+-    ('RMW_QOS_POLICY_DURABILITY_VOLATILE', 'VOLATILE'),
+-    ('RMW_QOS_POLICY_DURABILITY_UNKNOWN', 'UNKNOWN'),
+-))
+ class DurabilityPolicy(QoSPolicyEnum):
+     """
+     Enum for QoS Durability settings.
+@@ -415,12 +367,6 @@ class DurabilityPolicy(QoSPolicyEnum):
+ QoSDurabilityPolicy: TypeAlias = DurabilityPolicy
+ 
+ 
+-@_deprecated_policy_value_aliases((
+-    ('RMW_QOS_POLICY_LIVELINESS_SYSTEM_DEFAULT', 'SYSTEM_DEFAULT'),
+-    ('RMW_QOS_POLICY_LIVELINESS_AUTOMATIC', 'AUTOMATIC'),
+-    ('RMW_QOS_POLICY_LIVELINESS_MANUAL_BY_TOPIC', 'MANUAL_BY_TOPIC'),
+-    ('RMW_QOS_POLICY_DURABILITY_UNKNOWN', 'UNKNOWN'),
+-))
+ class LivelinessPolicy(QoSPolicyEnum):
+     """
+     Enum for QoS Liveliness settings.
+=== rclpy/rclpy/qos_event.py
+@@ -1,19 +0,0 @@
+-# Copyright 2022 Open Source Robotics Foundation, Inc.
+-#
+-# Licensed under the Apache License, Version 2.0 (the "License");
+-# you may not use this file except in compliance with the License.
+-# You may obtain a copy of the License at
+-#
+-#     http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing, software
+-# distributed under the License is distributed on an "AS IS" BASIS,
+-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-# See the License for the specific language governing permissions and
+-# limitations under the License.
+-
+-import warnings
+-
+-from rclpy.event_handler import *  # noqa: F401, F403
+-
+-warnings.warn("importing 'qos_event' is deprecated; import 'event_handler' instead")
+=== rclpy/src/rclpy/events_executor/events_executor.cpp
+@@ -877,7 +877,7 @@ void EventsExecutor::HandleCallbackExceptionWithLogger(
+     R"(
+ import traceback
+ logger.fatal(f"Exception in '{node_entity_attr}' callback: {exc_value}")
+-logger.warn("Error occurred at:\n" + "".join(traceback.format_tb(exc_trace)))
++logger.warning("Error occurred at:\n" + "".join(traceback.format_tb(exc_trace)))
+ )",
+     scope);
+ }
+=== rclpy/test/test_node.py
+@@ -678,11 +678,8 @@ def test_declare_parameter(self) -> None:
+             'bar', 'hello', ParameterDescriptor())
+         result_baz = self.node.declare_parameter(
+             'baz', 2.41, ParameterDescriptor())
+-        with warnings.catch_warnings(record=True) as w:
+-            warnings.simplefilter('always', category=UserWarning)
+-            result_value_not_set = self.node.declare_parameter('value_not_set')
+-            assert len(w) == 1
+-            assert issubclass(w[0].category, UserWarning)
++        with self.assertRaises(TypeError):
++            self.node.declare_parameter('value_not_set')
+ 
+         # OK cases.
+         self.assertIsInstance(result_initial_foo, Parameter)
+@@ -692,7 +689,6 @@ def test_declare_parameter(self) -> None:
+         self.assertIsInstance(result_foo, Parameter)
+         self.assertIsInstance(result_bar, Parameter)
+         self.assertIsInstance(result_baz, Parameter)
+-        self.assertIsInstance(result_value_not_set, Parameter)
+         # initial_foo and initial_fizz get override values; initial_bar does not.
+         self.assertEqual(result_initial_foo.value, 4321)
+         self.assertEqual(result_initial_bar.value, 'ignoring_override')
+@@ -704,7 +700,6 @@ def test_declare_parameter(self) -> None:
+         self.assertEqual(result_foo.value, 42)
+         self.assertEqual(result_bar.value, 'hello')
+         self.assertEqual(result_baz.value, 2.41)
+-        self.assertIsNone(result_value_not_set.value)
+         self.assertEqual(self.node.get_parameter('initial_foo').value, 4321)
+         self.assertEqual(self.node.get_parameter('initial_bar').value, 'ignoring_override')
+         self.assertEqual(self.node.get_parameter('initial_fizz').value, 'param_file_override')
+@@ -714,8 +709,6 @@ def test_declare_parameter(self) -> None:
+         self.assertEqual(self.node.get_parameter('foo').value, 42)
+         self.assertEqual(self.node.get_parameter('bar').value, 'hello')
+         self.assertEqual(self.node.get_parameter('baz').value, 2.41)
+-        self.assertIsNone(self.node.get_parameter('value_not_set').value)
+-        self.assertTrue(self.node.has_parameter('value_not_set'))
+ 
+         # Error cases.
+         # TODO(@jubeira): add failing test cases with invalid names once name
+@@ -770,8 +763,7 @@ def test_declare_parameters(self) -> None:
+             ('initial_foo', 0, ParameterDescriptor()),
+             ('foo', 42, ParameterDescriptor()),
+             ('bar', 'hello', ParameterDescriptor()),
+-            ('baz', 2.41),
+-            ('value_not_set',)
++            ('baz', 2.41)
+         ]
+ 
+         # Declare uninitialized parameter
+@@ -785,11 +777,7 @@ def test_declare_parameters(self) -> None:
+             self.node.declare_parameter('initial_decl_with_type', Parameter.Type.DOUBLE).value,
+             3.14)
+ 
+-        with warnings.catch_warnings(record=True) as w:
+-            warnings.simplefilter('always', category=UserWarning)
+-            result = self.node.declare_parameters('', parameters)
+-            assert len(w) == 1
+-            assert issubclass(w[0].category, UserWarning)
++        result = self.node.declare_parameters('', parameters)
+ 
+         # OK cases - using overrides.
+         self.assertIsInstance(result, list)
+@@ -798,31 +786,23 @@ def test_declare_parameters(self) -> None:
+         self.assertIsInstance(result[1], Parameter)
+         self.assertIsInstance(result[2], Parameter)
+         self.assertIsInstance(result[3], Parameter)
+-        self.assertIsInstance(result[4], Parameter)
+         self.assertEqual(result[0].value, 4321)
+         self.assertEqual(result[1].value, 42)
+         self.assertEqual(result[2].value, 'hello')
+         self.assertEqual(result[3].value, 2.41)
+-        self.assertIsNone(result[4].value)
+         self.assertEqual(self.node.get_parameter('initial_foo').value, 4321)
+         self.assertEqual(self.node.get_parameter('foo').value, 42)
+         self.assertEqual(self.node.get_parameter('bar').value, 'hello')
+         self.assertEqual(self.node.get_parameter('baz').value, 2.41)
+-        self.assertIsNone(self.node.get_parameter('value_not_set').value)
+-        self.assertTrue(self.node.has_parameter('value_not_set'))
+ 
+         parameters = [
+             ('k_initial_foo', 0, ParameterDescriptor()),
+             ('k_foo', 42, ParameterDescriptor()),
+             ('k_bar', 'hello', ParameterDescriptor()),
+-            ('k_baz', 2.41),
+-            ('k_value_not_set',)
++            ('k_baz', 2.41)
+         ]
+ 
+-        with warnings.catch_warnings(record=True) as w:
+-            warnings.simplefilter('always', category=UserWarning)
+-            result = self.node.declare_parameters('namespace', parameters)
+-            assert len(w) == 1
++        result = self.node.declare_parameters('namespace', parameters)
+ 
+         # OK cases.
+         self.assertIsInstance(result, list)
+@@ -831,18 +811,14 @@ def test_declare_parameters(self) -> None:
+         self.assertIsInstance(result[1], Parameter)
+         self.assertIsInstance(result[2], Parameter)
+         self.assertIsInstance(result[3], Parameter)
+-        self.assertIsInstance(result[4], Parameter)
+         self.assertEqual(result[0].value, 4321)
+         self.assertEqual(result[1].value, 42)
+         self.assertEqual(result[2].value, 'hello')
+         self.assertEqual(result[3].value, 2.41)
+-        self.assertIsNone(result[4].value)
+         self.assertEqual(self.node.get_parameter('namespace.k_initial_foo').value, 4321)
+         self.assertEqual(self.node.get_parameter('namespace.k_foo').value, 42)
+         self.assertEqual(self.node.get_parameter('namespace.k_bar').value, 'hello')
+         self.assertEqual(self.node.get_parameter('namespace.k_baz').value, 2.41)
+-        self.assertIsNone(self.node.get_parameter('namespace.k_value_not_set').value)
+-        self.assertTrue(self.node.has_parameter('namespace.k_value_not_set'))
+ 
+         parameters = [
+             ('initial_bar', 'ignoring_override', ParameterDescriptor()),
+=== rclpy/test/test_qos_event.py
+@@ -155,7 +155,7 @@ class MockLogger:
+             def get_child(self, name):
+                 return self
+ 
+-            def warn(self, message, once=False):
++            def warning(self, message, once=False):
+                 nonlocal pub_log_msg, sub_log_msg, log_msgs_future
+ 
+                 if message.startswith('New subscription discovered'):
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/ros2/rclpy/pull/1456 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.

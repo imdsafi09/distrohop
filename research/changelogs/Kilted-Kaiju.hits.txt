@@ -1,0 +1,195 @@
+action_tutorials_cpp	Uniform CMAKE min VERSION
+action_tutorials_cpp	Remove action_tutorials_interfaces.
+action_tutorials_cpp	Removed outdated comment
+action_tutorials_py	Remove action_tutorials_interfaces.
+ament_cmake_target_dependencies	Deprecate ament_target_dependencies()
+ament_mypy	Fix Windows Regression by removing removesuffix()
+ament_package	Simplify removing leading and trailing separators
+ament_package	Remove CODEOWNERS and mirror-rolling-to-master.
+camera_info_manager_py	Ros2
+camera_info_manager_py	Remove roslib dependency.
+dummy_map_server	Uniform CMAKE min VERSION
+dummy_robot_bringup	Uniform CMAKE min VERSION
+dummy_sensors	Uniform CMAKE min VERSION
+examples_rclcpp_minimal_action_client	Removed outdated comment
+examples_rclcpp_minimal_action_server	Removed outdated comment
+geometry_msgs	Complete Removal of PoseStampedArray
+google_benchmark_vendor	Remove CODEOWNERS and mirror-rolling-to-main workflow.
+gz_cmake_vendor	Remove the BUILD_DOCS cmake argument.
+gz_cmake_vendor	Apply prerelease suffix and remove patch
+gz_utils_vendor	Add in a dependency on spdlog_vendor.
+gz_utils_vendor	Remove the BUILD_DOCS cmake argument.
+image_transport	Remove windows warnings
+image_transport	Updated deprecated message filter headers
+image_transport	Removed outdated comment
+image_transport	Preparing for qos deprecation
+image_transport	Removed warning
+interactive_markers	Deprecating tf2 C Headers
+interactive_markers	Remove CODEOWNERS and mirror-rolling-to-main workflow
+interactive_markers	Use non deprecated API
+intra_process_demo	Removed pre-compiler check for opencv3
+laser_geometry	Deprecating tf2 C Headers
+laser_geometry	Remove CODEOWNERS and mirror-rolling-to-main workflow
+launch_ros	Remove the slash stripping since leading slash matters
+libcurl_vendor	Add "lib" to the Windows curl search path.
+libstatistics_collector	Removed deprecated classes
+lttngpy	Remove SHARED from pybind11_add_module
+lttngpy	Remove python_cmake_module use.
+message_filters	Removed windows warnings
+message_filters	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+message_filters	Fix the wording in the deprecation messages.
+message_filters	Deprecating all C headers
+message_filters	Deprecated qos_profile in Subscriber
+osrf_pycommon	Update ci.yaml
+osrf_pycommon	Update deb platforms for release
+osrf_pycommon	Remove CODEOWNERS.
+pluginlib	Remove CODEOWNERS and mirror-rolling-to-main workflow
+pluginlib	Removed deprecated method
+point_cloud_transport	Updated deprecated message filter headers
+point_cloud_transport	Removed warning
+point_cloud_transport	Stop using ament_target_dependencies.
+point_cloud_transport_py	Remove use of python_cmake_module.
+point_cloud_transport_py	remove extra semicolon
+python_orocos_kdl_vendor	Remove the use of python_cmake_module
+qt_gui_cpp	Deprecated h headers
+quality_of_service_demo_cpp	Uniform CMAKE min VERSION
+rcl	Clean up error handling in many rcl{_action,_lifecycle} codepaths
+rcl	Removed deprecated localhost_only
+rcl	Removed deprecated rcl_init_timer()
+rcl	Cleanup test_count_matched test to handle non-DDS RMWs
+rcl_action	Added remapping resolution for action names
+rcl_action	Clean up error handling in many rcl{_action,_lifecycle} codepaths
+rcl_lifecycle	Clean up error handling in many rcl{_action,_lifecycle} codepaths
+rcl_logging_spdlog	Updated deprecated API
+rclcpp	Remove redundant typesupport check in serialization module
+rclcpp	Remove get_typesupport_handle implementation.
+rclcpp	Remove cancel_clock_executor_promise\_.
+rclcpp	Removed trailing whitespace from the codebase.
+rclcpp	fix(timer): Delete node, after executor thread terminated
+rclcpp	fix(Executor): Fix segfault if callback group is deleted during rmw_wait
+rclcpp	remove unnecessary gtest-skip in test_executors
+rclcpp	Removed clang warnings
+rclcpp	deprecate the static single threaded executor
+rclcpp	Have the EventsExecutor use more common code
+rclcpp	Removed deprecated methods and classes
+rclcpp	avoid adding notify waitable twice to events-executor collection
+rclcpp	Remove unnecessary msg includes in tests
+rclcpp_action	Remove warning
+rclcpp_components	Removed trailing whitespace from the codebase.
+rclcpp_components	remove deprecated APIs from component_manager.hpp
+rclcpp_lifecycle	Removed deprecated methods and classes
+rclpy	Remove ``SHARED`` from ``pybind11_add_module``
+rclpy	Use @deprecated to mark deprecated APIs for type checkers.
+rclpy	Remove python_cmake_module use
+rclpy	remove mock_compat
+rclpy	Remove TODO for OpenSplice DDS issue.
+rcpputils	Added marco to disable deprecation warnings
+rcpputils	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+rcpputils	fix memory leak for remove_all().
+rcpputils	Suppress clang error because of deprecation
+rcpputils	Deprecated path class
+rcpputils	Replace create_temp_directory with the new create_temporary_directory
+rcpputils	Removed deprecated header get_env.hpp
+rcpputils	Removed rolling mean accumulator deprecated header
+rcpputils	Removed deprecated clamp methods
+rcutils	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+rcutils	Remove completely unnecessary use of CLASSNAME.
+resource_retriever	Removed windows warnings
+rmw	remove rmw_localhost_only_t.
+rmw	removed deprecated rmw_node_assert_liveliness()
+rmw_connextdds_common	remove rmw_localhost_only_t.
+rmw_connextddsmicro	Mark the package rmw_connextddsmicro as deprecated
+rmw_cyclonedds_cpp	Drop support for float128.
+rmw_cyclonedds_cpp	remove rmw_localhost_only_t.
+rmw_dds_common	Deprecated security methods
+rmw_fastrtps_cpp	Add deprecation warning for FASTRTPS_DEFAULT_PROFILES_FILE
+rmw_fastrtps_dynamic_cpp	Add deprecation warning for FASTRTPS_DEFAULT_PROFILES_FILE
+rmw_fastrtps_shared_cpp	Add deprecation warning for FASTRTPS_DEFAULT_PROFILES_FILE
+rmw_fastrtps_shared_cpp	Drop support for float128.
+rmw_fastrtps_shared_cpp	remove rmw_localhost_only_t.
+rmw_zenoh_cpp	fix: use the default destructor that automatically drops the zenoh reply/query and hence sends the final signal
+rmw_zenoh_cpp	fix: use the default destructor to drop the member ``Payload``
+rmw_zenoh_cpp	Remove ``gid_hash\_`` from ``AttachmentData``
+robot_state_publisher	Remove CODEOWNERS and mirror-rolling-to-main workflow
+ros2bag	Rename rclpy.qos.QoS*Policy to rclpy.qos.*Policy
+ros2cli	Rename the test\_{daemon,direct}.py tests.
+ros2cli	replace removeprefix with string slicing.
+ros2cli	Drop dependency on python3-pkg-resources
+ros2pkg	Drop dependency on python3-pkg-resources
+ros2topic	Remove TODO for OpenSplice DDS issue.
+ros_environment	Remove CODEOWNERS.
+rosbag2_cpp	[WIP] Remove rcpputils::fs dependencies in rosbag2 packages
+rosbag2_cpp	Removed deprecated write method
+rosbag2_py	Remove SHARED from pybind11_add_module
+rosbag2_py	Remove use of python_cmake_module
+rosbag2_storage_mcap	Add vscode gitignore rule and remove vscode folder
+rosbag2_test_common	Remove use of python_cmake_module
+rosbag2_test_common	[WIP] Remove rcpputils::fs dependencies in rosbag2 packages
+rosbag2_transport	Don't delete existing subscription if failed to create a new one
+rosbag2_transport	Removed warnings
+rosbag2_transport	[WIP] Remove rcpputils::fs dependencies in rosbag2 packages
+rosidl_dynamic_typesupport	Drop support for long double/float128.
+rosidl_dynamic_typesupport_fastrtps	Drop support for long double/float128.
+rosidl_generator_py	Remove use of ament_target_dependencies
+rosidl_generator_py	Remove python_cmake_module and set hints
+rosidl_runtime_py	Remove CODEOWNERS and mirror-rolling-to-master.
+rosidl_typesupport_fastrtps_c	Remove dependency on fastrtps_cmake_module
+rosidl_typesupport_fastrtps_c	Remove CODEOWNERS and mirror-rolling-to-master workflow
+rosidl_typesupport_fastrtps_c	Remove deprecated functions benchmark tests
+rosidl_typesupport_fastrtps_cpp	Remove dependency on fastrtps_cmake_module
+rosidl_typesupport_fastrtps_cpp	Remove CODEOWNERS and mirror-rolling-to-master workflow
+rosidl_typesupport_fastrtps_cpp	Remove deprecated functions benchmark tests
+rpyutils	Remove CODEOWNERS and mirror-rolling-to-master workflow.
+rqt_console	Remove CODEOWNERS and mirror-rolling-to-main workflow
+rqt_graph	Remove CODEOWNERS
+rqt_gui_cpp	Added common test to rqt_gui_cpp and deprecate h headers
+rqt_gui_cpp	Updated deprecated qt_gui_cpp headers
+rqt_plot	Remove CODEOWNERS
+rqt_publisher	Remove CODEOWNERS
+rqt_py_console	Remove CODEOWNERS
+rqt_service_caller	Remove CODEOWNERS
+rqt_shell	Remove CODEOWNERS
+rqt_topic	Remove CODEOWNERS
+rviz_common	Fix Deprecated tf2 headers
+rviz_common	Updated deprecated message filter headers
+rviz_common	Prepping for qos deprecation
+rviz_default_plugins	Fix Deprecated tf2 headers
+rviz_default_plugins	Change EffortDisplay superclass from MessageFilterDisplay to RosTopicDisplay to avoid dropping messages with empty frame_id.
+rviz_default_plugins	remove unused variable
+rviz_default_plugins	replace deprecated encodings 'yuv422' and 'yuv422_yuy2'
+rviz_default_plugins	Update urdf model.h deprecation
+rviz_default_plugins	Updated deprecated message filter headers
+rviz_ogre_vendor	Update zlib into CMakeLists.txt
+rviz_rendering	Removed Windows warnings
+rviz_visual_testing_framework	Fix Deprecated tf2 headers
+sros2	[FIX] remove dangerous mutable default arguments in generate_artifacts
+sros2	remove deprecated create_key and list_keys verbs
+test_communication	Remove use of ament_target_dependencies
+test_interface_files	Drop long double from the IDL.
+test_rclcpp	Update deprecated methods
+test_rmw_implementation	remove rmw_localhost_only_t.
+test_tf2	Remove many extra conversions from Matrix3x3 to Quaternion
+test_tf2	Deprecate C Headers
+tf2	Remove many extra conversions from Matrix3x3 to Quaternion
+tf2	Cleanup deprecation warnings.
+tf2	Deprecate C Headers
+tf2	Removed unused var in tf2
+tf2	Removed deprecated enuns
+tf2	Removed warning
+tf2_bullet	Deprecate C Headers
+tf2_eigen	Deprecate C Headers
+tf2_eigen_kdl	Deprecate C Headers
+tf2_geometry_msgs	Remove many extra conversions from Matrix3x3 to Quaternion
+tf2_geometry_msgs	Deprecate C Headers
+tf2_geometry_msgs	Remove use of python_cmake_module
+tf2_kdl	tf2_kdl: add python_orocos_kdl_vendor dependency
+tf2_kdl	Deprecate C Headers
+tf2_py	Deprecate C Headers
+tf2_py	Remove use of python_cmake_module
+tf2_ros	Deprecate C Headers
+tf2_ros	Updated deprecated message filter headers
+tf2_ros	Update qos for deprecation
+tf2_sensor_msgs	Deprecate C Headers
+tf2_sensor_msgs	Remove use of python_cmake_module
+tracetools	Remove deprecated TRACEPOINT macros
+tracetools_trace	Remove unnecessary 'type: ignore' comments in tracetools_trace

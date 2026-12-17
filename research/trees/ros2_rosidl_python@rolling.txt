@@ -1,0 +1,11 @@
+rosidl_generator_py/CMakeLists.txt
+rosidl_generator_py/cmake/custom_command.cmake
+rosidl_generator_py/cmake/register_py.cmake
+rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake
+rosidl_generator_py/cmake/rosidl_generator_py_get_typesupports.cmake
+rosidl_generator_py/package.xml
+rosidl_generator_py/rosidl_generator_py/__init__.py
+rosidl_generator_py/rosidl_generator_py/cli.py
+rosidl_generator_py/rosidl_generator_py/generate_py_impl.py
+rosidl_generator_py/rosidl_generator_py/import_type_support_impl.py
+rosidl_generator_py/rosidl_generator_py/interface_base_classes.py

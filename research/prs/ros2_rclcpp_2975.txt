@@ -1,0 +1,216 @@
+# Deprecate the shared_ptr<MessageT> subscription callback signatures (merged 2025-12-26 into rolling)
+## Description
+
+- Add static assert for removed subscription callback signatures
+
+Fixes #2972
+
+### Is this user-facing behavior change?
+
+Yes
+
+### Did you use Generative AI?
+
+No
+
+### Additional Information
+
+When working on this PR, I noticed that #1713 only deprecates `MessageT`. However, looking at the comment here:
+https://github.com/ros2/rclcpp/blob/eb49444c3229f03255083d7992564b83ec2d9e2c/rclcpp/include/rclcpp/any_subscription_callback.hpp#L140-L154
+it looks like the type_adaptation/serialized message are not yet deprecated, how should we proceed?
+
+In the meantime, I have also updated the tests for type_adaptation/serialized  to use `std::shared_ptr<const>`
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/ros2/rclcpp/pull/2975 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.
+=== rclcpp/include/rclcpp/any_subscription_callback.hpp
+@@ -407,12 +407,77 @@ class AnySubscriptionCallback
+     // converted to one another, e.g. shared_ptr and unique_ptr.
+     using scbth = detail::SubscriptionCallbackTypeHelper<MessageT, CallbackT>;
+ 
+-    callback_variant_ = static_cast<typename scbth::callback_type>(callback);
++    // Determine if the given CallbackT is a deprecated signature or not.
++    constexpr auto is_deprecated =
++      rclcpp::function_traits::same_arguments<
++      typename scbth::callback_type,
++      std::function<void(std::shared_ptr<SubscribedType>)>
++      >::value ||
++      rclcpp::function_traits::same_arguments<
++      typename scbth::callback_type,
++      std::function<void(std::shared_ptr<SubscribedType>, const rclcpp::MessageInfo &)>
++      >::value ||
++      rclcpp::function_traits::same_arguments<
++      typename scbth::callback_type,
++      std::function<void(std::shared_ptr<ROSMessageType>)>
++      >::value ||
++      rclcpp::function_traits::same_arguments<
++      typename scbth::callback_type,
++      std::function<void(std::shared_ptr<ROSMessageType>, const rclcpp::MessageInfo &)>
++      >::value ||
++      rclcpp::function_traits::same_arguments<
++      typename scbth::callback_type,
++      std::function<void(std::shared_ptr<rclcpp::SerializedMessage>)>
++      >::value ||
++      rclcpp::function_traits::same_arguments<
++      typename scbth::callback_type,
++      std::function<void(std::shared_ptr<rclcpp::SerializedMessage>, const rclcpp::MessageInfo &)>
++      >::value;
++
++    // Use the discovered type to force the type of callback when assigning
++    // into the variant.
++    if constexpr (is_deprecated) {
++      // If deprecated, call sub-routine that is deprecated.
++      set_deprecated(static_cast<typename scbth::callback_type>(callback));
++    } else {
++      // Otherwise just assign it.
++      callback_variant_ = static_cast<typename scbth::callback_type>(callback);
++    }
+ 
+     // Return copy of self for easier testing, normally will be compiled out.
+     return *this;
+   }
+ 
++  /// Function for shared_ptr to non-const MessageT, which is deprecated.
++  template<typename SetT>
++  // *INDENT-OFF*
++  #if !defined(RCLCPP_AVOID_DEPRECATIONS_FOR_UNIT_TESTS)
++  // suppress deprecation warnings in `test_any_subscription_callback.cpp`
++  [[deprecated("use 'void(std::shared_ptr<const MessageT>)' instead")]]
++  #endif
++  // *INDENT-ON*
++  void
++  set_deprecated(std::function<void(std::shared_ptr<SetT>)> callback)
++  {
++    callback_variant_ = callback;
++  }
++
++  /// Function for shared_ptr to non-const MessageT with MessageInfo, which is deprecated.
++  template<typename SetT>
++  // *INDENT-OFF*
++  #if !defined(RCLCPP_AVOID_DEPRECATIONS_FOR_UNIT_TESTS)
++  // suppress deprecation warnings in `test_any_subscription_callback.cpp`
++  [[deprecated(
++          "use 'void(std::shared_ptr<const MessageT>, const rclcpp::MessageInfo &)' instead"
++  )]]
++  #endif
++  // *INDENT-ON*
++  void
++  set_deprecated(std::function<void(std::shared_ptr<SetT>, const rclcpp::MessageInfo &)> callback)
++  {
++    callback_variant_ = callback;
++  }
++
+   /// Disable the callback from being called during dispatch.
+   void disable()
+   {
+=== rclcpp/test/rclcpp/test_any_subscription_callback.cpp
+@@ -20,6 +20,7 @@
+ #include <string>
+ #include <utility>
+ 
++#define RCLCPP_AVOID_DEPRECATIONS_FOR_UNIT_TESTS 1
+ #include "rclcpp/any_subscription_callback.hpp"
+ #include "test_msgs/msg/empty.hpp"
+ 
+@@ -178,7 +179,7 @@ TEST_F(TestAnySubscriptionCallback, is_serialized_message_callback) {
+   }
+   {
+     rclcpp::AnySubscriptionCallback<test_msgs::msg::Empty> asc;
+-    asc.set([](std::shared_ptr<rclcpp::SerializedMessage>) {});
++    asc.set([](std::shared_ptr<const rclcpp::SerializedMessage>) {});
+     EXPECT_TRUE(asc.is_serialized_message_callback());
+     EXPECT_NO_THROW(
+       asc.dispatch(
+@@ -187,7 +188,7 @@ TEST_F(TestAnySubscriptionCallback, is_serialized_message_callback) {
+   }
+   {
+     rclcpp::AnySubscriptionCallback<test_msgs::msg::Empty> asc;
+-    asc.set([](std::shared_ptr<rclcpp::SerializedMessage>, const rclcpp::MessageInfo &) {});
++    asc.set([](std::shared_ptr<const rclcpp::SerializedMessage>, const rclcpp::MessageInfo &) {});
+     EXPECT_TRUE(asc.is_serialized_message_callback());
+     EXPECT_NO_THROW(
+       asc.dispatch(
+=== rclcpp/test/rclcpp/test_subscription_publisher_with_same_type_adapter.cpp
+@@ -212,7 +212,7 @@ TEST_F(
+     bool is_received = false;
+     auto callback =
+       [message_data, &is_received](
+-      std::shared_ptr<std::string> msg) -> void {
++      std::shared_ptr<const std::string> msg) -> void {
+         is_received = true;
+         EXPECT_STREQ(message_data.c_str(), (*msg).c_str());
+       };
+@@ -230,7 +230,7 @@ TEST_F(
+     bool is_received = false;
+     auto callback =
+       [message_data, &is_received](
+-      std::shared_ptr<std::string> msg,
++      std::shared_ptr<const std::string> msg,
+       const rclcpp::MessageInfo & message_info) -> void {
+         is_received = true;
+         EXPECT_STREQ(message_data.c_str(), (*msg).c_str());
+@@ -422,7 +422,7 @@ TEST_F(
+     bool is_received = false;
+     auto callback =
+       [message_data, &is_received](
+-      std::shared_ptr<std::string> msg) -> void {
++      std::shared_ptr<const std::string> msg) -> void {
+         is_received = true;
+         EXPECT_STREQ(message_data.c_str(), (*msg).c_str());
+       };
+@@ -440,7 +440,7 @@ TEST_F(
+     bool is_received = false;
+     auto callback =
+       [message_data, &is_received](
+-      std::shared_ptr<std::string> msg,
++      std::shared_ptr<const std::string> msg,
+       const rclcpp::MessageInfo & message_info) -> void {
+         is_received = true;
+         EXPECT_STREQ(message_data.c_str(), (*msg).c_str());
+@@ -637,7 +637,7 @@ TEST_F(
+     bool is_received = false;
+     auto callback =
+       [message_data, &is_received](
+-      std::shared_ptr<double> msg) -> void {
++      std::shared_ptr<const double> msg) -> void {
+         is_received = true;
+         ASSERT_EQ(message_data, *msg);
+       };
+@@ -656,7 +656,7 @@ TEST_F(
+     bool is_received = false;
+     auto callback =
+       [message_data, &is_received](
+-      std::shared_ptr<double> msg,
++      std::shared_ptr<const double> msg,
+       const rclcpp::MessageInfo & message_info) -> void {
+         is_received = true;
+         ASSERT_EQ(message_data, *msg);
+@@ -862,7 +862,7 @@ TEST_F(
+     bool is_received = false;
+     auto callback =
+       [message_data, &is_received](
+-      std::shared_ptr<double> msg) -> void {
++      std::shared_ptr<const double> msg) -> void {
+         is_received = true;
+         ASSERT_EQ(message_data, *msg);
+       };
+@@ -882,7 +882,7 @@ TEST_F(
+     bool is_received = false;
+     auto callback =
+       [message_data, &is_received](
+-      std::shared_ptr<double> msg,
++      std::shared_ptr<const double> msg,
+       const rclcpp::MessageInfo & message_info) -> void {
+         is_received = true;
+         ASSERT_EQ(message_data, *msg);
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/ros2/rclcpp/pull/2975 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.

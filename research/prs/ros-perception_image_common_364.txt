@@ -1,0 +1,1231 @@
+# Deprecated rmw_qos_profile_t in favour of rclcpp::QoS (merged 2025-07-21 into rolling)
+Deprecated `rmw_qos_profile_t` in favour of `rclcpp::QoS`
+
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/ros-perception/image_common/pull/364 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.
+=== camera_info_manager/include/camera_info_manager/camera_info_manager.hpp
+@@ -195,6 +195,7 @@ class CameraInfoManager
+     const std::string & url = "",
+     const std::string & ns = "~");
+ 
++  [[deprecated("Use CameraInfoManager(..., rclcpp::QoS, ...) instead")]]
+   CAMERA_INFO_MANAGER_PUBLIC
+   CameraInfoManager(
+     rclcpp::node_interfaces::NodeBaseInterface::SharedPtr node_base_interface,
+@@ -204,6 +205,15 @@ class CameraInfoManager
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+     const std::string & ns = "~");
+ 
++  CAMERA_INFO_MANAGER_PUBLIC
++  CameraInfoManager(
++    rclcpp::node_interfaces::NodeBaseInterface::SharedPtr node_base_interface,
++    rclcpp::node_interfaces::NodeServicesInterface::SharedPtr node_services_interface,
++    rclcpp::node_interfaces::NodeLoggingInterface::SharedPtr node_logger_interface,
++    const std::string & cname = "camera", const std::string & url = "",
++    rclcpp::QoS custom_qos = rclcpp::SystemDefaultsQoS(),
++    const std::string & ns = "~");
++
+   CAMERA_INFO_MANAGER_PUBLIC
+   CameraInfo getCameraInfo(void);
+ 
+=== camera_info_manager/src/camera_info_manager.cpp
+@@ -77,7 +77,7 @@ CameraInfoManager::CameraInfoManager(
+   const std::string & url, const std::string & ns)
+ : CameraInfoManager(node->get_node_base_interface(),
+     node->get_node_services_interface(), node->get_node_logging_interface(), cname, url,
+-    rmw_qos_profile_default, ns)
++    rclcpp::SystemDefaultsQoS(), ns)
+ {
+ }
+ 
+@@ -87,7 +87,7 @@ CameraInfoManager::CameraInfoManager(
+   const std::string & ns)
+ : CameraInfoManager(node->get_node_base_interface(),
+     node->get_node_services_interface(), node->get_node_logging_interface(), cname, url,
+-    rmw_qos_profile_default, ns)
++    rclcpp::SystemDefaultsQoS(), ns)
+ {
+ }
+ 
+@@ -96,7 +96,7 @@ CameraInfoManager::CameraInfoManager(
+   rclcpp::node_interfaces::NodeServicesInterface::SharedPtr node_services_interface,
+   rclcpp::node_interfaces::NodeLoggingInterface::SharedPtr node_logger_interface,
+   const std::string & cname, const std::string & url,
+-  rmw_qos_profile_t custom_qos, const std::string & ns)
++  rclcpp::QoS custom_qos, const std::string & ns)
+ : logger_(node_logger_interface->get_logger()),
+   camera_name_(cname),
+   url_(url),
+@@ -111,6 +111,17 @@ CameraInfoManager::CameraInfoManager(
+     std::bind(&CameraInfoManager::setCameraInfoService, this, _1, _2), custom_qos, nullptr);
+ }
+ 
++CameraInfoManager::CameraInfoManager(
++  rclcpp::node_interfaces::NodeBaseInterface::SharedPtr node_base_interface,
++  rclcpp::node_interfaces::NodeServicesInterface::SharedPtr node_services_interface,
++  rclcpp::node_interfaces::NodeLoggingInterface::SharedPtr node_logger_interface,
++  const std::string & cname, const std::string & url,
++  rmw_qos_profile_t custom_qos, const std::string & ns)
++: CameraInfoManager(node_base_interface, node_services_interface, node_logger_interface, cname, url,
++    rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), ns)
++{
++}
++
+ /** Get the current CameraInfo data.
+  *
+  * If CameraInfo has not yet been loaded, an attempt must be made
+=== image_transport/include/image_transport/camera_publisher.hpp
+@@ -67,13 +67,21 @@ class CameraPublisher
+   IMAGE_TRANSPORT_PUBLIC
+   CameraPublisher() = default;
+ 
++  [[deprecated("Use CameraPublisher(..., rclcpp::QoS, ...) instead")]]
+   IMAGE_TRANSPORT_PUBLIC
+   CameraPublisher(
+     rclcpp::Node * node,
+     const std::string & base_topic,
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+     rclcpp::PublisherOptions = rclcpp::PublisherOptions());
+ 
++  IMAGE_TRANSPORT_PUBLIC
++  CameraPublisher(
++    rclcpp::Node * node,
++    const std::string & base_topic,
++    rclcpp::QoS custom_qos,
++    rclcpp::PublisherOptions = rclcpp::PublisherOptions());
++
+   /*!
+    * \brief Returns the number of subscribers that are currently connected to
+    * this CameraPublisher.
+=== image_transport/include/image_transport/camera_subscriber.hpp
+@@ -69,6 +69,7 @@ class CameraSubscriber
+   IMAGE_TRANSPORT_PUBLIC
+   CameraSubscriber() = default;
+ 
++  [[deprecated("Use CameraSubscriber(..., rclcpp::QoS instead")]]
+   IMAGE_TRANSPORT_PUBLIC
+   CameraSubscriber(
+     rclcpp::Node * node,
+@@ -77,6 +78,14 @@ class CameraSubscriber
+     const std::string & transport,
+     rmw_qos_profile_t = rmw_qos_profile_default);
+ 
++  IMAGE_TRANSPORT_PUBLIC
++  CameraSubscriber(
++    rclcpp::Node * node,
++    const std::string & base_topic,
++    const Callback & callback,
++    const std::string & transport,
++    rclcpp::QoS);
++
+   /**
+    * \brief Get the base topic (on which the raw image is published).
+    */
+=== image_transport/include/image_transport/image_transport.hpp
+@@ -49,16 +49,28 @@ namespace image_transport
+ /*!
+  * \brief Advertise an image topic, free function version.
+  */
++[[deprecated("Use create_publisher(..., rclcpp::QoS, ...) instead")]]
+ IMAGE_TRANSPORT_PUBLIC
+ Publisher create_publisher(
+   rclcpp::Node * node,
+   const std::string & base_topic,
+   rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+   rclcpp::PublisherOptions options = rclcpp::PublisherOptions());
+ 
++/*!
++ * \brief Advertise an image topic, free function version.
++ */
++IMAGE_TRANSPORT_PUBLIC
++Publisher create_publisher(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  rclcpp::QoS custom_qos,
++  rclcpp::PublisherOptions options = rclcpp::PublisherOptions());
++
+ /**
+  * \brief Subscribe to an image topic, free function version.
+  */
++[[deprecated("Use create_subscription(..., rclcpp::QoS, ...) instead")]]
+ IMAGE_TRANSPORT_PUBLIC
+ Subscriber create_subscription(
+   rclcpp::Node * node,
+@@ -68,19 +80,43 @@ Subscriber create_subscription(
+   rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+   rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions());
+ 
++/**
++ * \brief Subscribe to an image topic, free function version.
++ */
++IMAGE_TRANSPORT_PUBLIC
++Subscriber create_subscription(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  const Subscriber::Callback & callback,
++  const std::string & transport,
++  rclcpp::QoS custom_qos,
++  rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions());
++
+ /*!
+  * \brief Advertise a camera, free function version.
+  */
++[[deprecated("Use create_camera_publisher(..., rclcpp::QoS, ...) instead")]]
+ IMAGE_TRANSPORT_PUBLIC
+ CameraPublisher create_camera_publisher(
+   rclcpp::Node * node,
+   const std::string & base_topic,
+   rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+   rclcpp::PublisherOptions pub_options = rclcpp::PublisherOptions());
+ 
++/*!
++ * \brief Advertise a camera, free function version.
++ */
++IMAGE_TRANSPORT_PUBLIC
++CameraPublisher create_camera_publisher(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  rclcpp::QoS custom_qos,
++  rclcpp::PublisherOptions pub_options = rclcpp::PublisherOptions());
++
+ /*!
+  * \brief Subscribe to a camera, free function version.
+  */
++[[deprecated("Use create_camera_subscription(..., rclcpp::QoS, ...) instead")]]
+ IMAGE_TRANSPORT_PUBLIC
+ CameraSubscriber create_camera_subscription(
+   rclcpp::Node * node,
+@@ -89,6 +125,17 @@ CameraSubscriber create_camera_subscription(
+   const std::string & transport,
+   rmw_qos_profile_t custom_qos = rmw_qos_profile_default);
+ 
++/*!
++ * \brief Subscribe to a camera, free function version.
++ */
++IMAGE_TRANSPORT_PUBLIC
++CameraSubscriber create_camera_subscription(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  const CameraSubscriber::Callback & callback,
++  const std::string & transport,
++  rclcpp::QoS custom_qos);
++
+ IMAGE_TRANSPORT_PUBLIC
+ std::vector<std::string> getDeclaredTransports();
+ 
+@@ -130,11 +177,20 @@ class ImageTransport
+   /*!
+    * \brief Advertise an image topic, simple version.
+    */
++  [[deprecated("Use advertise(..., rclcpp::QoS, ...) instead")]]
+   IMAGE_TRANSPORT_PUBLIC
+   Publisher advertise(
+     const std::string & base_topic, rmw_qos_profile_t custom_qos,
+     bool latch = false);
+ 
++  /*!
++   * \brief Advertise an image topic, simple version.
++   */
++  IMAGE_TRANSPORT_PUBLIC
++  Publisher advertise(
++    const std::string & base_topic, rclcpp::QoS custom_qos,
++    bool latch = false);
++
+   /*!
+    * \brief Advertise an image topic with subcriber status callbacks.
+    */
+@@ -207,22 +263,51 @@ class ImageTransport
+    * \brief Subscribe to an image topic, version for arbitrary std::function object and QoS.
+    */
+   IMAGE_TRANSPORT_PUBLIC
++  [[deprecated("Use subscribe(..., rclcpp::QoS, ...) instead")]]
+   Subscriber subscribe(
+     const std::string & base_topic, rmw_qos_profile_t custom_qos,
+     const Subscriber::Callback & callback,
+     const VoidPtr & tracked_object,
+     const TransportHints * transport_hints,
+     const rclcpp::SubscriptionOptions options);
+ 
++  /**
++   * \brief Subscribe to an image topic, version for arbitrary std::function object and QoS.
++   */
++  IMAGE_TRANSPORT_PUBLIC
++  Subscriber subscribe(
++    const std::string & base_topic, rclcpp::QoS custom_qos,
++    const Subscriber::Callback & callback,
++    const VoidPtr & tracked_object,
++    const TransportHints * transport_hints,
++    const rclcpp::SubscriptionOptions options);
++
+   /**
+    * \brief Subscribe to an image topic, version for bare function.
+    */
++  [[deprecated("Use subscribe(..., rclcpp::QoS, ...) instead")]]
+   IMAGE_TRANSPORT_PUBLIC
+   Subscriber subscribe(
+     const std::string & base_topic, rmw_qos_profile_t custom_qos,
+     void (* fp)(const ImageConstPtr &),
+     const TransportHints * transport_hints = nullptr,
+     const rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
++  {
++    return subscribe(
++      base_topic, rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos),
++      std::function<void(const ImageConstPtr &)>(fp),
++      VoidPtr(), transport_hints, options);
++  }
++
++  /**
++   * \brief Subscribe to an image topic, version for bare function.
++   */
++  IMAGE_TRANSPORT_PUBLIC
++  Subscriber subscribe(
++    const std::string & base_topic, rclcpp::QoS custom_qos,
++    void (* fp)(const ImageConstPtr &),
++    const TransportHints * transport_hints = nullptr,
++    const rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
+   {
+     return subscribe(
+       base_topic, custom_qos,
+@@ -234,11 +319,28 @@ class ImageTransport
+    * \brief Subscribe to an image topic, version for class member function with bare pointer.
+    */
+   template<class T>
++  [[deprecated("Use subscribe(..., rclcpp::QoS, ...) instead")]]
+   Subscriber subscribe(
+     const std::string & base_topic, rmw_qos_profile_t custom_qos,
+     void (T::* fp)(const ImageConstPtr &), T * obj,
+     const TransportHints * transport_hints = nullptr,
+     const rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
++  {
++    return subscribe(
++      base_topic, rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos),
++        std::bind(fp, obj, std::placeholders::_1),
++      VoidPtr(), transport_hints, options);
++  }
++
++  /**
++   * \brief Subscribe to an image topic, version for class member function with bare pointer.
++   */
++  template<class T>
++  Subscriber subscribe(
++    const std::string & base_topic, rclcpp::QoS custom_qos,
++    void (T::* fp)(const ImageConstPtr &), T * obj,
++    const TransportHints * transport_hints = nullptr,
++    const rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
+   {
+     return subscribe(
+       base_topic, custom_qos, std::bind(fp, obj, std::placeholders::_1),
+@@ -249,12 +351,31 @@ class ImageTransport
+    * \brief Subscribe to an image topic, version for class member function with shared_ptr.
+    */
+   template<class T>
++  [[deprecated("Use subscribe(..., rclcpp::QoS, ...) instead")]]
+   Subscriber subscribe(
+     const std::string & base_topic, rmw_qos_profile_t custom_qos,
+     void (T::* fp)(const ImageConstPtr &),
+     const std::shared_ptr<T> & obj,
+     const TransportHints * transport_hints = nullptr,
+     const rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
++  {
++    return subscribe(
++      base_topic,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos),
++      std::bind(fp, obj.get(), std::placeholders::_1),
++      obj, transport_hints, options);
++  }
++
++  /**
++   * \brief Subscribe to an image topic, version for class member function with shared_ptr.
++   */
++  template<class T>
++  Subscriber subscribe(
++    const std::string & base_topic, rclcpp::QoS custom_qos,
++    void (T::* fp)(const ImageConstPtr &),
++    const std::shared_ptr<T> & obj,
++    const TransportHints * transport_hints = nullptr,
++    const rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
+   {
+     return subscribe(
+       base_topic, custom_qos, std::bind(fp, obj.get(), std::placeholders::_1),
+=== image_transport/include/image_transport/publisher.hpp
+@@ -68,6 +68,7 @@ class Publisher
+   IMAGE_TRANSPORT_PUBLIC
+   Publisher() = default;
+ 
++  [[deprecated("Use Publisher(..., rclcpp::QoS, ...) instead")]]
+   IMAGE_TRANSPORT_PUBLIC
+   Publisher(
+     rclcpp::Node * nh,
+@@ -76,6 +77,14 @@ class Publisher
+     rmw_qos_profile_t custom_qos,
+     rclcpp::PublisherOptions options = rclcpp::PublisherOptions());
+ 
++  IMAGE_TRANSPORT_PUBLIC
++  Publisher(
++    rclcpp::Node * nh,
++    const std::string & base_topic,
++    PubLoaderPtr loader,
++    rclcpp::QoS custom_qos,
++    rclcpp::PublisherOptions options = rclcpp::PublisherOptions());
++
+   /*!
+    * \brief Returns the number of subscribers that are currently connected to
+    * this Publisher.
+=== image_transport/include/image_transport/publisher_plugin.hpp
+@@ -71,11 +71,26 @@ class PublisherPlugin
+   /**
+    * \brief Advertise a topic, simple version.
+    */
++  [[deprecated("Use advertise(..., rclcpp::QoS, ...) instead")]]
+   void advertise(
+     rclcpp::Node * nh,
+     const std::string & base_topic,
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+     rclcpp::PublisherOptions options = rclcpp::PublisherOptions())
++  {
++    std::string image_topic = nh->get_node_topics_interface()->resolve_topic_name(base_topic);
++    advertiseImpl(nh, image_topic,
++        rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options);
++  }
++
++  /**
++   * \brief Advertise a topic, simple version.
++   */
++  void advertise(
++    rclcpp::Node * nh,
++    const std::string & base_topic,
++    rclcpp::QoS custom_qos,
++    rclcpp::PublisherOptions options = rclcpp::PublisherOptions())
+   {
+     std::string image_topic = nh->get_node_topics_interface()->resolve_topic_name(base_topic);
+     advertiseImpl(nh, image_topic, custom_qos, options);
+@@ -156,10 +171,24 @@ class PublisherPlugin
+   /**
+    * \brief Advertise a topic. Must be implemented by the subclass.
+    */
++  [[deprecated("Use advertiseImpl(..., rclcpp::QoS, ...) instead")]]
+   virtual void advertiseImpl(
+     rclcpp::Node * node,
+     const std::string & base_topic,
+     rmw_qos_profile_t custom_qos,
++    rclcpp::PublisherOptions options)
++  {
++    advertiseImpl(node, base_topic,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options);
++  }
++
++  /**
++   * \brief Advertise a topic. Must be implemented by the subclass.
++   */
++  virtual void advertiseImpl(
++    rclcpp::Node * node,
++    const std::string & base_topic,
++    rclcpp::QoS custom_qos,
+     rclcpp::PublisherOptions options) = 0;
+ };
+ 
+=== image_transport/include/image_transport/simple_publisher_plugin.hpp
+@@ -118,13 +118,25 @@ class SimplePublisherPlugin : public PublisherPlugin
+     const std::string & base_topic,
+     rmw_qos_profile_t custom_qos,
+     rclcpp::PublisherOptions options) override
++  {
++    advertiseImpl(
++      node,
++      base_topic,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos),
++      options);
++  }
++
++  void advertiseImpl(
++    rclcpp::Node * node,
++    const std::string & base_topic,
++    rclcpp::QoS custom_qos,
++    rclcpp::PublisherOptions options) override
+   {
+     std::string transport_topic = getTopicToAdvertise(base_topic);
+     simple_impl_ = std::make_unique<SimplePublisherPluginImpl>(node);
+ 
+     RCLCPP_DEBUG(simple_impl_->logger_, "getTopicToAdvertise: %s", transport_topic.c_str());
+-    auto qos = rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos);
+-    simple_impl_->pub_ = node->create_publisher<M>(transport_topic, qos, options);
++    simple_impl_->pub_ = node->create_publisher<M>(transport_topic, custom_qos, options);
+   }
+ 
+   typedef typename rclcpp::Publisher<M>::SharedPtr PublisherT;
+=== image_transport/include/image_transport/simple_subscriber_plugin.hpp
+@@ -108,20 +108,31 @@ class SimpleSubscriberPlugin : public SubscriberPlugin
+     return base_topic + "/" + getTransportName();
+   }
+ 
++  [[deprecated("Use subscribeImpl(..., rclcpp::QoS, ...) instead")]]
+   void subscribeImpl(
+     rclcpp::Node * node,
+     const std::string & base_topic,
+     const Callback & callback,
+     rmw_qos_profile_t custom_qos,
+     rclcpp::SubscriptionOptions options) override
++  {
++    subscribeImpl(node, base_topic, callback,
++        rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options);
++  }
++
++  void subscribeImpl(
++    rclcpp::Node * node,
++    const std::string & base_topic,
++    const Callback & callback,
++    rclcpp::QoS custom_qos,
++    rclcpp::SubscriptionOptions options) override
+   {
+     impl_ = std::make_unique<Impl>();
+     // Push each group of transport-specific parameters into a separate sub-namespace
+     // ros::NodeHandle param_nh(transport_hints.getParameterNH(), getTransportName());
+     //
+-    auto qos = rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos);
+     impl_->sub_ = node->create_subscription<M>(
+-      getTopicToSubscribe(base_topic), qos,
++      getTopicToSubscribe(base_topic), custom_qos,
+       [this, callback](const typename std::shared_ptr<const M> msg) {
+         internalCallback(msg, callback);
+       },
+=== image_transport/include/image_transport/subscriber.hpp
+@@ -66,6 +66,7 @@ class Subscriber
+   IMAGE_TRANSPORT_PUBLIC
+   Subscriber() = default;
+ 
++  [[deprecated("Use Subscriber(..., rclcpp::QoS, ...) instead")]]
+   IMAGE_TRANSPORT_PUBLIC
+   Subscriber(
+     rclcpp::Node * node,
+@@ -76,6 +77,16 @@ class Subscriber
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+     rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions());
+ 
++  IMAGE_TRANSPORT_PUBLIC
++  Subscriber(
++    rclcpp::Node * node,
++    const std::string & base_topic,
++    const Callback & callback,
++    SubLoaderPtr loader,
++    const std::string & transport,
++    rclcpp::QoS custom_qos,
++    rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions());
++
+   /**
+    * \brief Returns the base image topic.
+    *
+=== image_transport/include/image_transport/subscriber_filter.hpp
+@@ -80,7 +80,7 @@ class SubscriberFilter : public message_filters::SimpleFilter<sensor_msgs::msg::
+     rclcpp::Node * node, const std::string & base_topic,
+     const std::string & transport)
+   {
+-    subscribe(node, base_topic, transport);
++    subscribe(node, base_topic, transport, rclcpp::SystemDefaultsQoS());
+   }
+ 
+   /**
+@@ -105,13 +105,34 @@ class SubscriberFilter : public message_filters::SimpleFilter<sensor_msgs::msg::
+    * \param nh The ros::NodeHandle to use to subscribe.
+    * \param base_topic The topic to subscribe to.
+    */
++  [[deprecated("Use subscribe(..., rclcpp::QoS, ...) instead")]]
+   IMAGE_TRANSPORT_PUBLIC
+   void subscribe(
+     rclcpp::Node * node,
+     const std::string & base_topic,
+     const std::string & transport,
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+     rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
++  {
++    subscribe(node, base_topic, transport,
++        rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options);
++  }
++
++    /**
++   * \brief Subscribe to a topic.
++   *
++   * If this Subscriber is already subscribed to a topic, this function will first unsubscribe.
++   *
++   * \param nh The ros::NodeHandle to use to subscribe.
++   * \param base_topic The topic to subscribe to.
++   */
++  IMAGE_TRANSPORT_PUBLIC
++  void subscribe(
++    rclcpp::Node * node,
++    const std::string & base_topic,
++    const std::string & transport,
++    rclcpp::QoS custom_qos,
++    rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
+   {
+     unsubscribe();
+     sub_ = image_transport::create_subscription(
+=== image_transport/include/image_transport/subscriber_plugin.hpp
+@@ -64,23 +64,54 @@ class IMAGE_TRANSPORT_PUBLIC SubscriberPlugin
+   /**
+    * \brief Subscribe to an image topic, version for arbitrary std::function object.
+    */
++  [[deprecated("Use subscribe(.., rclcpp::QoS, ...) instead")]]
+   void subscribe(
+     rclcpp::Node * node, const std::string & base_topic,
+     const Callback & callback,
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+     rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
++  {
++    return subscribeImpl(node, base_topic, callback,
++        rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options);
++  }
++
++  /**
++   * \brief Subscribe to an image topic, version for arbitrary std::function object.
++   */
++  void subscribe(
++    rclcpp::Node * node, const std::string & base_topic,
++    const Callback & callback,
++    rclcpp::QoS custom_qos,
++    rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
+   {
+     return subscribeImpl(node, base_topic, callback, custom_qos, options);
+   }
+ 
+   /**
+    * \brief Subscribe to an image topic, version for bare function.
+    */
++  [[deprecated("Use subscribe(.., rclcpp::QoS, ...) instead")]]
+   void subscribe(
+     rclcpp::Node * node, const std::string & base_topic,
+     void (* fp)(const sensor_msgs::msg::Image::ConstSharedPtr &),
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+     rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
++  {
++    return subscribe(
++      node, base_topic,
++      std::function<void(const sensor_msgs::msg::Image::ConstSharedPtr &)>(fp),
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos),
++      options);
++  }
++
++  /**
++   * \brief Subscribe to an image topic, version for bare function.
++   */
++  void subscribe(
++    rclcpp::Node * node, const std::string & base_topic,
++    void (* fp)(const sensor_msgs::msg::Image::ConstSharedPtr &),
++    rclcpp::QoS custom_qos,
++    rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
+   {
+     return subscribe(
+       node, base_topic,
+@@ -92,11 +123,29 @@ class IMAGE_TRANSPORT_PUBLIC SubscriberPlugin
+    * \brief Subscribe to an image topic, version for class member function with bare pointer.
+    */
+   template<class T>
++  [[deprecated("Use subscribe(.., rclcpp::QoS, ...) instead")]]
+   void subscribe(
+     rclcpp::Node * node, const std::string & base_topic,
+     void (T::* fp)(const sensor_msgs::msg::Image::ConstSharedPtr &), T * obj,
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default,
+     rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
++  {
++    return subscribe(
++      node, base_topic,
++      std::bind(fp, obj, std::placeholders::_1),
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos),
++      options);
++  }
++
++  /**
++   * \brief Subscribe to an image topic, version for class member function with bare pointer.
++   */
++  template<class T>
++  void subscribe(
++    rclcpp::Node * node, const std::string & base_topic,
++    void (T::* fp)(const sensor_msgs::msg::Image::ConstSharedPtr &), T * obj,
++    rclcpp::QoS custom_qos,
++    rclcpp::SubscriptionOptions options = rclcpp::SubscriptionOptions())
+   {
+     return subscribe(
+       node, base_topic,
+@@ -107,11 +156,28 @@ class IMAGE_TRANSPORT_PUBLIC SubscriberPlugin
+    * \brief Subscribe to an image topic, version for class member function with shared_ptr.
+    */
+   template<class T>
++  [[deprecated("Use subscribe(.., rclcpp::QoS, ...) instead")]]
+   void subscribe(
+     rclcpp::Node * node, const std::string & base_topic,
+     void (T::* fp)(const sensor_msgs::msg::Image::ConstSharedPtr &),
+     std::shared_ptr<T> & obj,
+     rmw_qos_profile_t custom_qos = rmw_qos_profile_default)
++  {
++    return subscribe(
++      node, base_topic,
++      std::bind(fp, obj, std::placeholders::_1),
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos));
++  }
++
++  /**
++   * \brief Subscribe to an image topic, version for class member function with shared_ptr.
++   */
++  template<class T>
++  void subscribe(
++    rclcpp::Node * node, const std::string & base_topic,
++    void (T::* fp)(const sensor_msgs::msg::Image::ConstSharedPtr &),
++    std::shared_ptr<T> & obj,
++    rclcpp::QoS custom_qos = rmw_qos_profile_default)
+   {
+     return subscribe(
+       node, base_topic,
+@@ -146,11 +212,26 @@ class IMAGE_TRANSPORT_PUBLIC SubscriberPlugin
+   /**
+    * \brief Subscribe to an image transport topic. Must be implemented by the subclass.
+    */
++  [[deprecated("Use subscribeImpl(.., rclcpp::QoS, ...) instead")]]
+   virtual void subscribeImpl(
+     rclcpp::Node * node,
+     const std::string & base_topic,
+     const Callback & callback,
+     rmw_qos_profile_t custom_qos,
++    rclcpp::SubscriptionOptions options)
++  {
++    subscribeImpl(node, base_topic, callback,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options);
++  }
++
++  /**
++   * \brief Subscribe to an image transport topic. Must be implemented by the subclass.
++   */
++  virtual void subscribeImpl(
++    rclcpp::Node * node,
++    const std::string & base_topic,
++    const Callback & callback,
++    rclcpp::QoS custom_qos,
+     rclcpp::SubscriptionOptions options) = 0;
+ };
+ 
+=== image_transport/src/camera_publisher.cpp
+@@ -79,16 +79,25 @@ CameraPublisher::CameraPublisher(
+   const std::string & base_topic,
+   rmw_qos_profile_t custom_qos,
+   rclcpp::PublisherOptions pub_options)
++: CameraPublisher(node, base_topic,
++    rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), pub_options)
++{
++}
++
++CameraPublisher::CameraPublisher(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  rclcpp::QoS custom_qos,
++  rclcpp::PublisherOptions pub_options)
+ : impl_(std::make_shared<Impl>(node))
+ {
+   // Explicitly resolve name here so we compute the correct CameraInfo topic when the
+   // image topic is remapped (#4539).
+   std::string image_topic = node->get_node_topics_interface()->resolve_topic_name(base_topic);
+   std::string info_topic = getCameraInfoTopic(image_topic);
+ 
+-  auto qos = rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos);
+   impl_->image_pub_ = image_transport::create_publisher(node, image_topic, custom_qos, pub_options);
+-  impl_->info_pub_ = node->create_publisher<sensor_msgs::msg::CameraInfo>(info_topic, qos);
++  impl_->info_pub_ = node->create_publisher<sensor_msgs::msg::CameraInfo>(info_topic, custom_qos);
+ }
+ 
+ size_t CameraPublisher::getNumSubscribers() const
+=== image_transport/src/camera_subscriber.cpp
+@@ -129,6 +129,17 @@ CameraSubscriber::CameraSubscriber(
+   const Callback & callback,
+   const std::string & transport,
+   rmw_qos_profile_t custom_qos)
++: CameraSubscriber(node, base_topic, callback, transport,
++    rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos))
++{
++}
++
++CameraSubscriber::CameraSubscriber(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  const Callback & callback,
++  const std::string & transport,
++  rclcpp::QoS custom_qos)
+ : impl_(std::make_shared<Impl>(node))
+ {
+   // Must explicitly remap the image topic since we then do some string manipulation on it
+@@ -137,8 +148,7 @@ CameraSubscriber::CameraSubscriber(
+   std::string info_topic = getCameraInfoTopic(image_topic);
+ 
+   impl_->image_sub_.subscribe(node, image_topic, transport, custom_qos);
+-  impl_->info_sub_.subscribe(node, info_topic,
+-    rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos)));
++  impl_->info_sub_.subscribe(node, info_topic, custom_qos);
+ 
+   impl_->sync_.connectInput(impl_->image_sub_, impl_->info_sub_);
+   impl_->sync_.registerCallback(std::bind(callback, std::placeholders::_1, std::placeholders::_2));
+=== image_transport/src/image_transport.cpp
+@@ -61,6 +61,16 @@ Publisher create_publisher(
+   const std::string & base_topic,
+   rmw_qos_profile_t custom_qos,
+   rclcpp::PublisherOptions options)
++{
++  return Publisher(node, base_topic, kImpl->pub_loader_,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options);
++}
++
++Publisher create_publisher(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  rclcpp::QoS custom_qos,
++  rclcpp::PublisherOptions options)
+ {
+   return Publisher(node, base_topic, kImpl->pub_loader_, custom_qos, options);
+ }
+@@ -72,15 +82,38 @@ Subscriber create_subscription(
+   const std::string & transport,
+   rmw_qos_profile_t custom_qos,
+   rclcpp::SubscriptionOptions options)
++{
++  return Subscriber(node, base_topic, callback, kImpl->sub_loader_, transport,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options);
++}
++
++Subscriber create_subscription(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  const Subscriber::Callback & callback,
++  const std::string & transport,
++  rclcpp::QoS custom_qos,
++  rclcpp::SubscriptionOptions options)
+ {
+   return Subscriber(node, base_topic, callback, kImpl->sub_loader_, transport, custom_qos, options);
+ }
+ 
++
+ CameraPublisher create_camera_publisher(
+   rclcpp::Node * node,
+   const std::string & base_topic,
+   rmw_qos_profile_t custom_qos,
+   rclcpp::PublisherOptions pub_options)
++{
++  return CameraPublisher(node, base_topic,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), pub_options);
++}
++
++CameraPublisher create_camera_publisher(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  rclcpp::QoS custom_qos,
++  rclcpp::PublisherOptions pub_options)
+ {
+   return CameraPublisher(node, base_topic, custom_qos, pub_options);
+ }
+@@ -91,6 +124,17 @@ CameraSubscriber create_camera_subscription(
+   const CameraSubscriber::Callback & callback,
+   const std::string & transport,
+   rmw_qos_profile_t custom_qos)
++{
++  return CameraSubscriber(node, base_topic, callback, transport,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos));
++}
++
++CameraSubscriber create_camera_subscription(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  const CameraSubscriber::Callback & callback,
++  const std::string & transport,
++  rclcpp::QoS custom_qos)
+ {
+   return CameraSubscriber(node, base_topic, callback, transport, custom_qos);
+ }
+@@ -143,14 +187,24 @@ Publisher ImageTransport::advertise(const std::string & base_topic, uint32_t que
+ {
+   // TODO(ros2) implement when resolved: https://github.com/ros2/ros2/issues/464
+   (void) latch;
+-  rmw_qos_profile_t custom_qos = rmw_qos_profile_default;
+-  custom_qos.depth = queue_size;
++  auto custom_qos = rclcpp::SystemDefaultsQoS();
++  custom_qos.keep_last(queue_size);
+   return create_publisher(impl_->node_.get(), base_topic, custom_qos);
+ }
+ 
+ Publisher ImageTransport::advertise(
+   const std::string & base_topic, rmw_qos_profile_t custom_qos,
+   bool latch)
++{
++  // TODO(ros2) implement when resolved: https://github.com/ros2/ros2/issues/464
++  (void) latch;
++  return create_publisher(impl_->node_.get(), base_topic,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos));
++}
++
++Publisher ImageTransport::advertise(
++  const std::string & base_topic, rclcpp::QoS custom_qos,
++  bool latch)
+ {
+   // TODO(ros2) implement when resolved: https://github.com/ros2/ros2/issues/464
+   (void) latch;
+@@ -163,6 +217,18 @@ Subscriber ImageTransport::subscribe(
+   const VoidPtr & tracked_object,
+   const TransportHints * transport_hints,
+   const rclcpp::SubscriptionOptions options)
++{
++  return subscribe(base_topic,
++      rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos),
++    callback, tracked_object, transport_hints, options);
++}
++
++Subscriber ImageTransport::subscribe(
++  const std::string & base_topic, rclcpp::QoS custom_qos,
++  const Subscriber::Callback & callback,
++  const VoidPtr & tracked_object,
++  const TransportHints * transport_hints,
++  const rclcpp::SubscriptionOptions options)
+ {
+   (void) tracked_object;
+   return create_subscription(
+@@ -179,11 +245,12 @@ Subscriber ImageTransport::subscribe(
+   const rclcpp::SubscriptionOptions options)
+ {
+   (void) tracked_object;
+-  rmw_qos_profile_t custom_qos = rmw_qos_profile_default;
+-  custom_qos.depth = queue_size;
++  auto custom_qos = rclcpp::SystemDefaultsQoS();
++  custom_qos.keep_last(queue_size);
+   return create_subscription(
+     impl_->node_.get(), base_topic, callback,
+-    getTransportOrDefault(transport_hints), custom_qos,
++    getTransportOrDefault(transport_hints),
++    custom_qos,
+     options);
+ }
+ 
+@@ -193,8 +260,8 @@ CameraPublisher ImageTransport::advertiseCamera(
+ {
+   // TODO(ros2) implement when resolved: https://github.com/ros2/ros2/issues/464
+   (void) latch;
+-  rmw_qos_profile_t custom_qos = rmw_qos_profile_default;
+-  custom_qos.depth = queue_size;
++  auto custom_qos = rclcpp::SystemDefaultsQoS();
++  custom_qos.keep_last(queue_size);
+   return create_camera_publisher(impl_->node_.get(), base_topic, custom_qos);
+ }
+ 
+@@ -205,8 +272,8 @@ CameraSubscriber ImageTransport::subscribeCamera(
+   const TransportHints * transport_hints)
+ {
+   (void) tracked_object;
+-  rmw_qos_profile_t custom_qos = rmw_qos_profile_default;
+-  custom_qos.depth = queue_size;
++  auto custom_qos = rclcpp::SystemDefaultsQoS();
++  custom_qos.keep_last(queue_size);
+   return create_camera_subscription(
+     impl_->node_.get(), base_topic, callback,
+     getTransportOrDefault(transport_hints), custom_qos);
+=== image_transport/src/publisher.cpp
+@@ -98,7 +98,7 @@ struct Publisher::Impl
+ 
+ Publisher::Publisher(
+   rclcpp::Node * node, const std::string & base_topic,
+-  PubLoaderPtr loader, rmw_qos_profile_t custom_qos,
++  PubLoaderPtr loader, rclcpp::QoS custom_qos,
+   rclcpp::PublisherOptions options)
+ : impl_(std::make_shared<Impl>(node))
+ {
+@@ -156,6 +156,16 @@ Publisher::Publisher(
+   }
+ }
+ 
++Publisher::Publisher(
++  rclcpp::Node * node, const std::string & base_topic,
++  PubLoaderPtr loader, rmw_qos_profile_t custom_qos,
++  rclcpp::PublisherOptions options)
++: Publisher(node, base_topic, loader,
++    rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos),
++    options)
++{
++}
++
+ size_t Publisher::getNumSubscribers() const
+ {
+   if (impl_ && impl_->isValid()) {return impl_->getNumSubscribers();}
+=== image_transport/src/republish.cpp
+@@ -120,14 +120,14 @@ void Republisher::initialize()
+             this, "in",
+             std::bind(pub_mem_fn, &this->pub, std::placeholders::_1),
+             in_transport,
+-            rmw_qos_profile_default,
++            rclcpp::SystemDefaultsQoS(),
+             sub_options);
+         }
+       };
+ 
+     this->pub = image_transport::create_publisher(
+       this, "out",
+-      rmw_qos_profile_default, pub_options);
++      rclcpp::SystemDefaultsQoS(), pub_options);
+   } else {
+     // Use one specific transport for output
+     // Load transport plugin
+@@ -153,12 +153,13 @@ void Republisher::initialize()
+             this, "in",
+             std::bind(
+               pub_mem_fn,
+-              this->instance.get(), std::placeholders::_1), in_transport, rmw_qos_profile_default,
++              this->instance.get(), std::placeholders::_1), in_transport,
++            rclcpp::SystemDefaultsQoS(),
+             sub_options);
+         }
+       };
+ 
+-    this->instance->advertise(this, "out", rmw_qos_profile_default, pub_options);
++    this->instance->advertise(this, "out", rclcpp::SystemDefaultsQoS(), pub_options);
+   }
+ }
+ 
+=== image_transport/src/subscriber.cpp
+@@ -86,7 +86,7 @@ Subscriber::Subscriber(
+   const Callback & callback,
+   SubLoaderPtr loader,
+   const std::string & transport,
+-  rmw_qos_profile_t custom_qos,
++  rclcpp::QoS custom_qos,
+   rclcpp::SubscriptionOptions options)
+ : impl_(std::make_shared<Impl>(node, loader))
+ {
+@@ -126,6 +126,19 @@ Subscriber::Subscriber(
+   impl_->subscriber_->subscribe(node, image_topic, callback, custom_qos, options);
+ }
+ 
++Subscriber::Subscriber(
++  rclcpp::Node * node,
++  const std::string & base_topic,
++  const Callback & callback,
++  SubLoaderPtr loader,
++  const std::string & transport,
++  rmw_qos_profile_t custom_qos,
++  rclcpp::SubscriptionOptions options)
++: Subscriber(node, base_topic, callback, loader, transport,
++    rclcpp::QoS(rclcpp::QoSInitialization::from_rmw(custom_qos), custom_qos), options)
++{
++}
++
+ std::string Subscriber::getTopic() const
+ {
+   if (impl_) {return impl_->subscriber_->getTopic();}
+=== image_transport/test/test_message_passing.cpp
+@@ -77,9 +77,11 @@ TEST_F(MessagePassingTesting, one_message_passing)
+ 
+   rclcpp::executors::SingleThreadedExecutor executor;
+ 
+-  auto pub = image_transport::create_publisher(node_.get(), "camera/image");
++  auto pub = image_transport::create_publisher(node_.get(), "camera/image",
++    rclcpp::SystemDefaultsQoS());
+   auto sub =
+-    image_transport::create_subscription(node_.get(), "camera/image", imageCallback, "raw");
++    image_transport::create_subscription(node_.get(), "camera/image", imageCallback, "raw",
++    rclcpp::SystemDefaultsQoS());
+ 
+   test_rclcpp::wait_for_subscriber(node_, sub.getTopic());
+ 
+@@ -114,7 +116,8 @@ TEST_F(MessagePassingTesting, one_camera_message_passing)
+ 
+   rclcpp::executors::SingleThreadedExecutor executor;
+ 
+-  auto pub = image_transport::create_camera_publisher(node_.get(), "camera/image");
++  auto pub = image_transport::create_camera_publisher(node_.get(), "camera/image",
++    rclcpp::SystemDefaultsQoS());
+   auto sub = image_transport::create_camera_subscription(
+     node_.get(), "camera/image",
+     [](const sensor_msgs::msg::Image::ConstSharedPtr & image,
+@@ -123,7 +126,8 @@ TEST_F(MessagePassingTesting, one_camera_message_passing)
+       (void) info;
+       total_images_received++;
+     },
+-    "raw"
++    "raw",
++    rclcpp::SystemDefaultsQoS()
+   );
+ 
+   test_rclcpp::wait_for_subscriber(node_, sub.getTopic());
+=== image_transport/test/test_publisher.cpp
+@@ -47,7 +47,8 @@ class TestPublisher : public ::testing::Test
+ };
+ 
+ TEST_F(TestPublisher, publisher) {
+-  auto pub = image_transport::create_publisher(node_.get(), "camera/image");
++  auto pub = image_transport::create_publisher(node_.get(), "camera/image",
++    rclcpp::SystemDefaultsQoS());
+   EXPECT_EQ(node_->get_node_graph_interface()->count_publishers("camera/image"), 1u);
+   pub.shutdown();
+   EXPECT_EQ(node_->get_node_graph_interface()->count_publishers("camera/image"), 0u);
+@@ -62,7 +63,8 @@ TEST_F(TestPublisher, image_transport_publisher) {
+ }
+ 
+ TEST_F(TestPublisher, camera_publisher) {
+-  auto camera_pub = image_transport::create_camera_publisher(node_.get(), "camera/image");
++  auto camera_pub = image_transport::create_camera_publisher(node_.get(), "camera/image",
++    rclcpp::SystemDefaultsQoS());
+   EXPECT_EQ(node_->get_node_graph_interface()->count_publishers("camera/image"), 1u);
+   EXPECT_EQ(node_->get_node_graph_interface()->count_publishers("camera/camera_info"), 1u);
+   camera_pub.shutdown();
+@@ -85,7 +87,7 @@ TEST_F(TestPublisher, image_transport_camera_publisher) {
+ 
+ TEST_F(TestPublisher, image_transport_camera_publisher_qos) {
+   image_transport::ImageTransport it(node_);
+-  auto pub = it.advertise("camera/image", rmw_qos_profile_sensor_data);
++  auto pub = it.advertise("camera/image", rclcpp::SensorDataQoS());
+ }
+ 
+ int main(int argc, char ** argv)
+=== image_transport/test/test_qos_override.cpp
+@@ -64,13 +64,13 @@ class TestQosOverride : public ::testing::Test
+ 
+ TEST_F(TestQosOverride, qos_override_publisher_without_options) {
+   auto pub =
+-    image_transport::create_publisher(pub_node_.get(), "camera/image", rmw_qos_profile_default);
++    image_transport::create_publisher(pub_node_.get(), "camera/image", rclcpp::SystemDefaultsQoS());
+   auto endpoint_info_vec = pub_node_->get_publishers_info_by_topic("camera/image");
+   EXPECT_EQ(endpoint_info_vec[0].qos_profile().reliability(), rclcpp::ReliabilityPolicy::Reliable);
+   pub.shutdown();
+ 
+   pub = image_transport::create_publisher(
+-    qos_override_pub_node_.get(), "camera/image", rmw_qos_profile_default);
++    qos_override_pub_node_.get(), "camera/image", rclcpp::SystemDefaultsQoS());
+ 
+   endpoint_info_vec = qos_override_pub_node_->get_publishers_info_by_topic("camera/image");
+   EXPECT_EQ(
+@@ -90,13 +90,13 @@ TEST_F(TestQosOverride, qos_override_publisher_with_options) {
+   });
+ 
+   auto pub = image_transport::create_publisher(
+-    pub_node_.get(), "camera/image", rmw_qos_profile_default, options);
++    pub_node_.get(), "camera/image", rclcpp::SystemDefaultsQoS(), options);
+   auto endpoint_info_vec = pub_node_->get_publishers_info_by_topic("camera/image");
+   EXPECT_EQ(endpoint_info_vec[0].qos_profile().reliability(), rclcpp::ReliabilityPolicy::Reliable);
+   pub.shutdown();
+ 
+   pub = image_transport::create_publisher(
+-    qos_override_pub_node_.get(), "camera/image", rmw_qos_profile_default, options);
++    qos_override_pub_node_.get(), "camera/image", rclcpp::SystemDefaultsQoS(), options);
+ 
+   endpoint_info_vec = qos_override_pub_node_->get_publishers_info_by_topic("camera/image");
+   EXPECT_EQ(
+@@ -110,18 +110,19 @@ TEST_F(TestQosOverride, qos_override_subscriber_without_options) {
+     [](const auto & msg) {(void)msg;};
+ 
+   auto sub = image_transport::create_subscription(
+-    sub_node_.get(), "camera/image", fcn, "raw", rmw_qos_profile_default);
++    sub_node_.get(), "camera/image", fcn, "raw", rclcpp::SystemDefaultsQoS());
+   auto endpoint_info_vec = sub_node_->get_subscriptions_info_by_topic("camera/image");
+-  EXPECT_EQ(endpoint_info_vec[0].qos_profile().reliability(), rclcpp::ReliabilityPolicy::Reliable);
++  EXPECT_EQ(endpoint_info_vec[0].qos_profile().reliability(),
++    rclcpp::ReliabilityPolicy::BestEffort);
+   sub.shutdown();
+ 
+   sub = image_transport::create_subscription(
+-    qos_override_sub_node_.get(), "camera/image", fcn, "raw", rmw_qos_profile_default);
++    qos_override_sub_node_.get(), "camera/image", fcn, "raw", rclcpp::SystemDefaultsQoS());
+ 
+   endpoint_info_vec = qos_override_sub_node_->get_subscriptions_info_by_topic("camera/image");
+   EXPECT_EQ(
+     endpoint_info_vec[0].qos_profile().reliability(),
+-    rclcpp::ReliabilityPolicy::Reliable);
++    rclcpp::ReliabilityPolicy::BestEffort);
+ }
+ 
+ TEST_F(TestQosOverride, qos_override_subscriber_with_options) {
+@@ -138,13 +139,14 @@ TEST_F(TestQosOverride, qos_override_subscriber_with_options) {
+   });
+ 
+   auto sub = image_transport::create_subscription(
+-    sub_node_.get(), "camera/image", fcn, "raw", rmw_qos_profile_default, options);
++    sub_node_.get(), "camera/image", fcn, "raw", rclcpp::SystemDefaultsQoS(), options);
+   auto endpoint_info_vec = sub_node_->get_subscriptions_info_by_topic("camera/image");
+-  EXPECT_EQ(endpoint_info_vec[0].qos_profile().reliability(), rclcpp::ReliabilityPolicy::Reliable);
++  EXPECT_EQ(endpoint_info_vec[0].qos_profile().reliability(),
++    rclcpp::ReliabilityPolicy::BestEffort);
+   sub.shutdown();
+ 
+   sub = image_transport::create_subscription(
+-    qos_override_sub_node_.get(), "camera/image", fcn, "raw", rmw_qos_profile_default, options);
++    qos_override_sub_node_.get(), "camera/image", fcn, "raw", rclcpp::SystemDefaultsQoS(), options);
+ 
+   endpoint_info_vec = qos_override_sub_node_->get_subscriptions_info_by_topic("camera/image");
+   EXPECT_EQ(
+=== image_transport/test/test_remapping.cpp
+@@ -77,10 +77,11 @@ TEST_F(TestPublisher, RemappedPublisher) {
+     [&received](const sensor_msgs::msg::Image::ConstSharedPtr & msg) {
+       (void)msg;
+       received = true;
+-    }, "raw");
++    }, "raw", rclcpp::SystemDefaultsQoS());
+ 
+   // Publish
+-  auto pub = image_transport::create_publisher(node_.get(), "new_topic");
++  auto pub = image_transport::create_publisher(node_.get(), "new_topic",
++    rclcpp::SystemDefaultsQoS());
+ 
+   ASSERT_EQ("/namespace/new_topic", sub.getTopic());
+   ASSERT_EQ("/namespace/new_topic", pub.getTopic());
+=== image_transport/test/test_subscriber.cpp
+@@ -50,7 +50,8 @@ TEST_F(TestSubscriber, construction_and_destruction) {
+   std::function<void(const sensor_msgs::msg::Image::ConstSharedPtr & msg)> fcn =
+     [](const auto & msg) {(void)msg;};
+ 
+-  auto sub = image_transport::create_subscription(node_.get(), "camera/image", fcn, "raw");
++  auto sub = image_transport::create_subscription(node_.get(), "camera/image", fcn, "raw",
++    rclcpp::SystemDefaultsQoS());
+ 
+   rclcpp::executors::SingleThreadedExecutor executor;
+   executor.spin_node_some(node_);
+@@ -60,7 +61,8 @@ TEST_F(TestSubscriber, shutdown) {
+   std::function<void(const sensor_msgs::msg::Image::ConstSharedPtr & msg)> fcn =
+     [](const auto & msg) {(void)msg;};
+ 
+-  auto sub = image_transport::create_subscription(node_.get(), "camera/image", fcn, "raw");
++  auto sub = image_transport::create_subscription(node_.get(), "camera/image", fcn, "raw",
++    rclcpp::SystemDefaultsQoS());
+   EXPECT_EQ(node_->get_node_graph_interface()->count_subscribers("camera/image"), 1u);
+   sub.shutdown();
+   EXPECT_EQ(node_->get_node_graph_interface()->count_subscribers("camera/image"), 0u);
+@@ -72,7 +74,8 @@ TEST_F(TestSubscriber, camera_sub_shutdown) {
+       const sensor_msgs::msg::CameraInfo::ConstSharedPtr &)> fcn =
+     [](const auto & msg, const auto &) {(void)msg;};
+ 
+-  auto sub = image_transport::create_camera_subscription(node_.get(), "camera/image", fcn, "raw");
++  auto sub = image_transport::create_camera_subscription(node_.get(), "camera/image", fcn, "raw",
++    rclcpp::SystemDefaultsQoS());
+   EXPECT_EQ(node_->get_node_graph_interface()->count_subscribers("camera/image"), 1u);
+   EXPECT_EQ(node_->get_node_graph_interface()->count_subscribers("camera/camera_info"), 1u);
+   sub.shutdown();
+@@ -147,7 +150,7 @@ TEST_F(TestSubscriber, callback_groups_custom_qos) {
+   image_transport::ImageTransport it_publisher(node_publisher);
+   image_transport::Publisher pub = it_publisher.advertise(
+     "camera/image",
+-    rmw_qos_profile_sensor_data);
++    rclcpp::SystemDefaultsQoS());
+ 
+   auto msg = sensor_msgs::msg::Image();
+   auto timer = node_publisher->create_wall_timer(100ms, [&]() {pub.publish(msg);});
+@@ -175,10 +178,10 @@ TEST_F(TestSubscriber, callback_groups_custom_qos) {
+   image_transport::ImageTransport it(node_);
+ 
+   auto subscriber_1 = it.subscribe(
+-    "camera/image", rmw_qos_profile_sensor_data, fcn1, nullptr,
++    "camera/image", rclcpp::SensorDataQoS(), fcn1, nullptr,
+     nullptr, sub_options);
+   auto subscriber_2 = it.subscribe(
+-    "camera/image", rmw_qos_profile_sensor_data, fcn2, nullptr,
++    "camera/image", rclcpp::SensorDataQoS(), fcn2, nullptr,
+     nullptr, sub_options);
+ 
+   rclcpp::executors::MultiThreadedExecutor executor;
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/ros-perception/image_common/pull/364 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.

@@ -1,0 +1,9 @@
+urdf/CMakeLists.txt
+urdf/include/urdf/model.h
+urdf/include/urdf/model.hpp
+urdf/include/urdf/visibility_control.hpp
+urdf/package.xml
+urdf_parser_plugin/CMakeLists.txt
+urdf_parser_plugin/include/urdf_parser_plugin/parser.h
+urdf_parser_plugin/include/urdf_parser_plugin/parser.hpp
+urdf_parser_plugin/package.xml

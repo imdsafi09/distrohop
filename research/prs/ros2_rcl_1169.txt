@@ -1,0 +1,352 @@
+# Removed deprecated localhost_only (merged 2024-07-29 into rolling)
+This method `rcl_get_localhost_only(rmw_localhost_only_t * localhost_only);` was not deprecated, not sure if we can remove this.
+
+This is deprecated at least since `iron`
+
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/ros2/rcl/pull/1169 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.
+=== rcl/CMakeLists.txt
+@@ -53,7 +53,6 @@ set(${PROJECT_NAME}_sources
+   src/rcl/init_options.c
+   src/rcl/lexer.c
+   src/rcl/lexer_lookahead.c
+-  src/rcl/localhost.c
+   src/rcl/logging_rosout.c
+   src/rcl/logging.c
+   src/rcl/log_level.c
+=== rcl/include/rcl/localhost.h
+@@ -1,48 +0,0 @@
+-// Copyright 2019 Open Source Robotics Foundation, Inc.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-/// @file
+-
+-#ifndef RCL__LOCALHOST_H_
+-#define RCL__LOCALHOST_H_
+-
+-#ifdef __cplusplus
+-extern "C"
+-{
+-#endif
+-
+-#include "rcl/types.h"
+-#include "rcl/visibility_control.h"
+-#include "rmw/localhost.h"
+-
+-extern const char * const RCL_LOCALHOST_ENV_VAR;
+-
+-/// Determine if the user wants to communicate using loopback only.
+-/**
+- * Checks if localhost should be used for network communication based on environment.
+- *
+- * \param[out] localhost_only Must not be NULL.
+- * \return #RCL_RET_INVALID_ARGUMENT if an argument is invalid, or
+- * \return #RCL_RET_ERROR if an unexpected error happened, or
+- * \return #RCL_RET_OK.
+- */
+-RCL_PUBLIC
+-rcl_ret_t
+-rcl_get_localhost_only(rmw_localhost_only_t * localhost_only);
+-
+-#ifdef __cplusplus
+-}
+-#endif
+-
+-#endif  // RCL__LOCALHOST_H_
+=== rcl/src/rcl/init.c
+@@ -31,7 +31,6 @@ extern "C"
+ #include "rcl/discovery_options.h"
+ #include "rcl/domain_id.h"
+ #include "rcl/error_handling.h"
+-#include "rcl/localhost.h"
+ #include "rcl/logging.h"
+ #include "rcl/security.h"
+ #include "rcl/validate_enclave_name.h"
+@@ -154,85 +153,43 @@ rcl_init(
+     }
+   }
+ 
+-  rmw_localhost_only_t * localhost_only =
+-    &context->impl->init_options.impl->rmw_init_options.localhost_only;
+-  if (RMW_LOCALHOST_ONLY_DEFAULT != *localhost_only) {
+-    RCUTILS_LOG_WARN_NAMED(
+-      ROS_PACKAGE_NAME,
+-      "'localhost_only' init option is deprecated but still honored if it is enabled. "
+-      "Use 'automatic_discovery_range' and 'static_peers' instead.");
+-  } else {
+-    // Get actual localhost_only value based on environment variable, if needed.
+-    ret = rcl_get_localhost_only(localhost_only);
+-    if (RCL_RET_OK != ret) {
+-      fail_ret = ret;
+-      goto fail;
+-    }
+-    if (RMW_LOCALHOST_ONLY_DEFAULT != *localhost_only) {
+-      RCUTILS_LOG_WARN_NAMED(
+-        ROS_PACKAGE_NAME,
+-        "ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. "
+-        "Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.");
+-    }
+-  }
+-
+   const rmw_discovery_options_t original_discovery_options =
+     options->impl->rmw_init_options.discovery_options;
+   rmw_discovery_options_t * discovery_options =
+     &context->impl->init_options.impl->rmw_init_options.discovery_options;
+ 
+-  // this happens either rmw implementation forces or via environmental variable.
+-  // localhost_only is deprecated but still honored to prevail discovery_options.
+-  // see https://github.com/ros2/ros2_documentation/pull/3519#discussion_r1186541935
+-  // TODO(fujitatomoya): remove localhost_only completely after deprecation period.
+-  if (*localhost_only == RMW_LOCALHOST_ONLY_ENABLED) {
+-    RCUTILS_LOG_WARN_NAMED(
+-      ROS_PACKAGE_NAME,
+-      "'localhost_only' is enabled, "
+-      "'automatic_discovery_range' and 'static_peers' will be ignored.");
+-    discovery_options->automatic_discovery_range = RMW_AUTOMATIC_DISCOVERY_RANGE_LOCALHOST;
+-    discovery_options->static_peers_count = 0;
+-  } else {
+-    if (*localhost_only == RMW_LOCALHOST_ONLY_DISABLED) {
+-      RCUTILS_LOG_WARN_NAMED(
+-        ROS_PACKAGE_NAME,
+-        "'localhost_only' is disabled, "
+-        "'automatic_discovery_range' and 'static_peers' will be used.");
+-    }
+-
+-    // Get actual discovery range option based on environment variable, if not given
+-    // to original options passed to function
+-    if (  // NOLINT
+-      RMW_AUTOMATIC_DISCOVERY_RANGE_NOT_SET == original_discovery_options.automatic_discovery_range)
+-    {
+-      ret = rcl_get_automatic_discovery_range(discovery_options);
+-      if (RCL_RET_OK != ret) {
+-        fail_ret = ret;
+-        goto fail;
+-      }
++  // Get actual discovery range option based on environment variable, if not given
++  // to original options passed to function
++  if (  // NOLINT
++    RMW_AUTOMATIC_DISCOVERY_RANGE_NOT_SET == original_discovery_options.automatic_discovery_range)
++  {
++    ret = rcl_get_automatic_discovery_range(discovery_options);
++    if (RCL_RET_OK != ret) {
++      fail_ret = ret;
++      goto fail;
+     }
++  }
+ 
+-    if (0 == discovery_options->static_peers_count &&
+-      discovery_options->automatic_discovery_range != RMW_AUTOMATIC_DISCOVERY_RANGE_OFF)
+-    {
+-      // Get static peers.
+-      // If off is set, it makes sense to not get any static peers.
+-      ret = rcl_get_discovery_static_peers(discovery_options, &allocator);
+-      if (RCL_RET_OK != ret) {
+-        fail_ret = ret;
+-        goto fail;
+-      }
++  if (0 == discovery_options->static_peers_count &&
++    discovery_options->automatic_discovery_range != RMW_AUTOMATIC_DISCOVERY_RANGE_OFF)
++  {
++    // Get static peers.
++    // If off is set, it makes sense to not get any static peers.
++    ret = rcl_get_discovery_static_peers(discovery_options, &allocator);
++    if (RCL_RET_OK != ret) {
++      fail_ret = ret;
++      goto fail;
+     }
++  }
+ 
+-    if (discovery_options->static_peers_count > 0 &&
+-      discovery_options->automatic_discovery_range == RMW_AUTOMATIC_DISCOVERY_RANGE_OFF)
+-    {
+-      RCUTILS_LOG_WARN_NAMED(
+-        ROS_PACKAGE_NAME,
+-        "Note: ROS_AUTOMATIC_DISCOVERY_RANGE is set to OFF, but "
+-        "found static peers in ROS_STATIC_PEERS. "
+-        "ROS_STATIC_PEERS will be ignored.");
+-    }
++  if (discovery_options->static_peers_count > 0 &&
++    discovery_options->automatic_discovery_range == RMW_AUTOMATIC_DISCOVERY_RANGE_OFF)
++  {
++    RCUTILS_LOG_WARN_NAMED(
++      ROS_PACKAGE_NAME,
++      "Note: ROS_AUTOMATIC_DISCOVERY_RANGE is set to OFF, but "
++      "found static peers in ROS_STATIC_PEERS. "
++      "ROS_STATIC_PEERS will be ignored.");
+   }
+ 
+   const char * discovery_range_string =
+=== rcl/src/rcl/localhost.c
+@@ -1,52 +0,0 @@
+-// Copyright 2019 Open Source Robotics Foundation, Inc.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-#include "rcl/localhost.h"
+-
+-#include <stdlib.h>
+-#include <string.h>
+-
+-#include "rcutils/env.h"
+-
+-#include "rcl/error_handling.h"
+-#include "rcl/types.h"
+-
+-const char * const RCL_LOCALHOST_ENV_VAR = "ROS_LOCALHOST_ONLY";
+-
+-rcl_ret_t
+-rcl_get_localhost_only(rmw_localhost_only_t * localhost_only)
+-{
+-  const char * ros_local_host_env_val = NULL;
+-  const char * get_env_error_str = NULL;
+-
+-  RCUTILS_CAN_SET_MSG_AND_RETURN_WITH_ERROR_OF(RCL_RET_INVALID_ARGUMENT);
+-  RCUTILS_CAN_SET_MSG_AND_RETURN_WITH_ERROR_OF(RCL_RET_ERROR);
+-  RCL_CHECK_ARGUMENT_FOR_NULL(localhost_only, RCL_RET_INVALID_ARGUMENT);
+-
+-  get_env_error_str = rcutils_get_env(RCL_LOCALHOST_ENV_VAR, &ros_local_host_env_val);
+-  if (NULL != get_env_error_str) {
+-    RCL_SET_ERROR_MSG_WITH_FORMAT_STRING(
+-      "Error getting env var '" RCUTILS_STRINGIFY(RCL_LOCALHOST_ENV_VAR) "': %s\n",
+-      get_env_error_str);
+-    return RCL_RET_ERROR;
+-  }
+-  if (ros_local_host_env_val == NULL || ros_local_host_env_val[0] == '\0') {
+-    *localhost_only = RMW_LOCALHOST_ONLY_DEFAULT;
+-  } else {
+-    *localhost_only =
+-      strncmp(ros_local_host_env_val, "1", 1) == 0 ?
+-      RMW_LOCALHOST_ONLY_ENABLED : RMW_LOCALHOST_ONLY_DISABLED;
+-  }
+-  return RCL_RET_OK;
+-}
+=== rcl/src/rcl/node.c
+@@ -22,7 +22,6 @@
+ #include "rcl/arguments.h"
+ #include "rcl/error_handling.h"
+ #include "rcl/init_options.h"
+-#include "rcl/localhost.h"
+ #include "rcl/logging.h"
+ #include "rcl/logging_rosout.h"
+ #include "rcl/node_type_cache.h"
+=== rcl/test/CMakeLists.txt
+@@ -474,12 +474,6 @@ rcl_add_custom_gtest(test_domain_id
+ )
+ ament_add_test_label(test_domain_id mimick)
+ 
+-rcl_add_custom_gtest(test_localhost
+-  SRCS rcl/test_localhost.cpp
+-  APPEND_LIBRARY_DIRS ${extra_lib_dirs}
+-  LIBRARIES ${PROJECT_NAME}
+-)
+-
+ rcl_add_custom_gtest(test_logging
+   SRCS rcl/test_logging.cpp
+   APPEND_LIBRARY_DIRS ${extra_lib_dirs}
+=== rcl/test/rcl/test_discovery_options.cpp
+@@ -293,29 +293,6 @@ TEST(TestDiscoveryInfo, test_with_localhost_only) {
+   }
+ 
+   {
+-    // Only ROS_LOCALHOST_ONLY is enabled
+-    ASSERT_TRUE(rcutils_set_env("ROS_LOCALHOST_ONLY", "1"));
+-    check_discovery(RMW_AUTOMATIC_DISCOVERY_RANGE_LOCALHOST, 0);
+-  }
+-
+-  {
+-    // ROS_LOCALHOST_ONLY is enabled and prevails over SUBNET.
+-    ASSERT_TRUE(rcutils_set_env("ROS_LOCALHOST_ONLY", "1"));
+-    ASSERT_TRUE(rcutils_set_env("ROS_AUTOMATIC_DISCOVERY_RANGE", "SUBNET"));
+-    ASSERT_TRUE(rcutils_set_env("ROS_STATIC_PEERS", "192.168.0.1;remote.com"));
+-    check_discovery(RMW_AUTOMATIC_DISCOVERY_RANGE_LOCALHOST, 0);
+-  }
+-
+-  {
+-    // ROS_LOCALHOST_ONLY is enabled and prevails over OFF.
+-    ASSERT_TRUE(rcutils_set_env("ROS_LOCALHOST_ONLY", "1"));
+-    ASSERT_TRUE(rcutils_set_env("ROS_AUTOMATIC_DISCOVERY_RANGE", "OFF"));
+-    check_discovery(RMW_AUTOMATIC_DISCOVERY_RANGE_LOCALHOST, 0);
+-  }
+-
+-  {
+-    // ROS_LOCALHOST_ONLY is disabled, falls down to use discovery option.
+-    ASSERT_TRUE(rcutils_set_env("ROS_LOCALHOST_ONLY", "0"));
+     ASSERT_TRUE(rcutils_set_env("ROS_AUTOMATIC_DISCOVERY_RANGE", "SUBNET"));
+     ASSERT_TRUE(rcutils_set_env("ROS_STATIC_PEERS", "192.168.0.1;remote.com"));
+     check_discovery(RMW_AUTOMATIC_DISCOVERY_RANGE_SUBNET, 2);
+=== rcl/test/rcl/test_localhost.cpp
+@@ -1,41 +0,0 @@
+-// Copyright 2020 Open Source Robotics Foundation, Inc.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-#include <gtest/gtest.h>
+-
+-#include "rcl/rcl.h"
+-#include "rcl/localhost.h"
+-#include "rmw/localhost.h"
+-#include "rcutils/env.h"
+-
+-TEST(TestLocalhost, test_get_localhost_only) {
+-  ASSERT_TRUE(rcutils_set_env("ROS_LOCALHOST_ONLY", "0"));
+-  rmw_localhost_only_t localhost_var;
+-  EXPECT_EQ(RCL_RET_OK, rcl_get_localhost_only(&localhost_var));
+-  EXPECT_EQ(RMW_LOCALHOST_ONLY_DISABLED, localhost_var);
+-
+-  ASSERT_TRUE(rcutils_set_env("ROS_LOCALHOST_ONLY", "1"));
+-  EXPECT_EQ(RCL_RET_OK, rcl_get_localhost_only(&localhost_var));
+-  EXPECT_EQ(RMW_LOCALHOST_ONLY_ENABLED, localhost_var);
+-
+-  ASSERT_TRUE(rcutils_set_env("ROS_LOCALHOST_ONLY", "2"));
+-  EXPECT_EQ(RCL_RET_OK, rcl_get_localhost_only(&localhost_var));
+-  EXPECT_EQ(RMW_LOCALHOST_ONLY_DISABLED, localhost_var);
+-
+-  ASSERT_TRUE(rcutils_set_env("ROS_LOCALHOST_ONLY", "Unexpected"));
+-  EXPECT_EQ(RCL_RET_OK, rcl_get_localhost_only(&localhost_var));
+-  EXPECT_EQ(RMW_LOCALHOST_ONLY_DISABLED, localhost_var);
+-
+-  EXPECT_EQ(RCL_RET_INVALID_ARGUMENT, rcl_get_localhost_only(nullptr));
+-}
+hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:
+    gh event listen --resource https://github.com/ros2/rcl/pull/1169 --event com.github.pull_request.review.submitted.v1,com.github.pull_request.state.changed.v1
+  - It prints the first event as a JSON line on stdout and exits; run it again to wait for the next one.
+  - Add `--timeout` to stop waiting after a while, for example `--timeout 30m`; it then exits with status 8.
+  - Events carry no details; read the pull request to see what changed.
+  - It misses changes made before it starts, so read the pull request once it is running.
+  - See `gh event listen --help` for other event types.

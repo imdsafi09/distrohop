@@ -1,0 +1,404 @@
+# Hand-written rules. Each one was checked against the ROS 2 source at each version,
+# not only the release notes (see "evidence"). Header renames live in headers.yaml.
+#
+# Fields
+#   id          unique, kebab-case
+#   files       which files to look at: cpp, python, cmake, package_xml, launch, env, urdf, params
+#   pattern     Python regex, matched line by line on code with comments blanked out
+#   multiline   true: match on the whole file instead (pattern may span lines)
+#   deprecated  first ROS 2 version that warns
+#   removed     first ROS 2 version where it no longer builds or runs
+#   changed     first version where it still builds but behaves differently
+#   message     what is wrong and what to do
+#   fix         optional: {replace: <regex replacement>} applied to the matched text,
+#               or {fixer: <name>} for the special fixers in fixes.py
+#   evidence    links to the source or pull request that shows the change
+
+# ---------------------------------------------------------------- CMake
+- id: ament-target-dependencies
+  files: [cmake]
+  pattern: '\bament_target_dependencies\s*\('
+  deprecated: kilted
+  removed: lyrical
+  message: >-
+    ament_target_dependencies() warns in Kilted and is gone in Lyrical. Link the
+    packages' CMake targets with target_link_libraries() instead.
+  fix: {fixer: ament_target_dependencies}
+  evidence:
+    - https://github.com/ament/ament_cmake/pull/572
+    - https://github.com/ament/ament_cmake/tree/lyrical/ament_cmake_target_dependencies/cmake
+
+- id: rosidl-target-interfaces
+  files: [cmake]
+  pattern: '\brosidl_target_interfaces\s*\('
+  deprecated: jazzy
+  removed: lyrical
+  message: >-
+    rosidl_target_interfaces() is gone in Lyrical. Use
+    rosidl_get_typesupport_target(<var> ${PROJECT_NAME} rosidl_typesupport_cpp)
+    and target_link_libraries(<target> ${<var>}).
+  fix: {fixer: rosidl_target_interfaces}
+  evidence:
+    - https://github.com/ros2/rosidl/pull/898
+    - https://github.com/ros2/rosidl/tree/lyrical/rosidl_cmake/cmake
+
+- id: ament-export-interfaces
+  files: [cmake]
+  pattern: '\bament_export_interfaces\s*\('
+  removed: lyrical
+  message: ament_export_interfaces() is gone in Lyrical (package ament_cmake_export_interfaces removed). Use ament_export_targets().
+  evidence:
+    - https://github.com/ament/ament_cmake/tree/kilted/ament_cmake_export_interfaces
+    - https://github.com/ament/ament_cmake/tree/lyrical
+
+- id: ament-cmake-nose
+  files: [cmake, package_xml]
+  pattern: '\bament_(cmake_)?nose\b|ament_add_nose_test'
+  removed: jazzy
+  message: ament_cmake_nose was removed (nose is dead). Use ament_cmake_pytest / ament_add_pytest_test.
+  evidence:
+    - https://github.com/ament/ament_cmake/tree/humble/ament_cmake_nose
+    - https://github.com/ament/ament_cmake/tree/jazzy
+
+# ---------------------------------------------------------------- rclcpp
+- id: rclcpp-qos-event-header
+  files: [cpp]
+  pattern: '#\s*include\s*[<"]rclcpp/qos_event\.hpp[>"]'
+  deprecated: humble
+  removed: jazzy
+  message: rclcpp/qos_event.hpp was removed in Jazzy. Include rclcpp/event_handler.hpp.
+  fix: {include: rclcpp/event_handler.hpp}
+  evidence: [https://github.com/ros2/rclcpp/tree/jazzy/rclcpp/include/rclcpp]
+
+- id: rclcpp-qos-event-handler-alias
+  files: [cpp]
+  pattern: '\bQOSEventHandler(Base)?\b'
+  removed: kilted
+  message: rclcpp::QOSEventHandler / QOSEventHandlerBase were removed in Kilted. Use rclcpp::EventHandler / EventHandlerBase.
+  fix: {replace_map: {QOSEventHandlerBase: EventHandlerBase, QOSEventHandler: EventHandler}}
+  evidence: [https://github.com/ros2/rclcpp/pull/2575]
+
+- id: rclcpp-generic-rate
+  files: [cpp]
+  pattern: '\b(rclcpp::)?(GenericRate|WallRate)\s*<'
+  removed: kilted
+  message: rclcpp::GenericRate<Clock> was removed in Kilted. Use rclcpp::Rate (or rclcpp::WallRate without template arguments).
+  evidence: [https://github.com/ros2/rclcpp/pull/2575]
+
+- id: rclcpp-get-typesupport-handle
+  files: [cpp]
+  pattern: '\brclcpp::get_typesupport_handle\s*\('
+  deprecated: jazzy
+  removed: kilted
+  message: rclcpp::get_typesupport_handle() was removed in Kilted. Use rclcpp::get_message_typesupport_handle().
+  fix: {replace: 'rclcpp::get_message_typesupport_handle('}
+  evidence: [https://github.com/ros2/rclcpp/pull/2575]
+
+- id: rclcpp-on-parameters-set-callback-type
+  files: [cpp]
+  pattern: '\bOnParametersSetCallbackType\b'
+  removed: kilted
+  message: OnParametersSetCallbackType was removed in Kilted. Use OnSetParametersCallbackType.
+  fix: {replace: 'OnSetParametersCallbackType'}
+  evidence: [https://github.com/ros2/rclcpp/pull/2575]
+
+- id: rclcpp-subscription-allocator-aliases
+  files: [cpp]
+  pattern: '::(MessageAllocatorTraits|MessageAllocator|MessageDeleter|ConstMessageSharedPtr|MessageUniquePtr)\b'
+  removed: kilted
+  message: >-
+    The Subscription/Publisher aliases MessageAllocator, MessageDeleter, ConstMessageSharedPtr,
+    MessageUniquePtr were removed in Kilted. Use the ROSMessageType* / PublishedType* names.
+  evidence: [https://github.com/ros2/rclcpp/pull/2575]
+
+- id: rclcpp-static-single-threaded-executor
+  files: [cpp]
+  pattern: '\bStaticSingleThreadedExecutor\b|rclcpp/executors/static_single_threaded_executor\.hpp'
+  deprecated: kilted
+  removed: lyrical
+  message: StaticSingleThreadedExecutor was removed in Lyrical. Use rclcpp::executors::SingleThreadedExecutor (it now has the same speed-ups).
+  fix: {replace_map: {StaticSingleThreadedExecutor: SingleThreadedExecutor, 'rclcpp/executors/static_single_threaded_executor.hpp': 'rclcpp/executors/single_threaded_executor.hpp'}}
+  evidence: [https://github.com/ros2/rclcpp/pull/2598, https://github.com/ros2/rclcpp/tree/lyrical/rclcpp/include/rclcpp/executors]
+
+- id: rclcpp-cancel-sleep-or-wait
+  files: [cpp]
+  pattern: '\bcancel_sleep_or_wait\s*\('
+  removed: lyrical
+  message: Clock::cancel_sleep_or_wait() was removed in Lyrical.
+  evidence: [https://github.com/ros2/rclcpp/pull/2836]
+
+- id: rclcpp-spin-some-free-function
+  files: [cpp]
+  pattern: '\brclcpp::spin_(some|all)\s*\('
+  deprecated: lyrical
+  message: >-
+    The free functions rclcpp::spin_some()/spin_all() warn in Lyrical (each call builds a new
+    executor, which is slow in a loop). Create one SingleThreadedExecutor, add the node once,
+    and call executor.spin_some() in the loop.
+  evidence: [https://github.com/ros2/rclcpp/pull/2848]
+
+- id: rclcpp-sharedptr-callback
+  files: [cpp]
+  fixer_check: sharedptr_callback
+  deprecated: lyrical
+  message: >-
+    Subscription callbacks that take a non-const shared_ptr (for example `const Msg::SharedPtr msg`)
+    warn again in Lyrical. Take `Msg::ConstSharedPtr` or `const Msg & msg` instead. (Humble warned too;
+    Jazzy and Kilted dropped the warning, but the form was never removed, despite the Jazzy release notes.)
+  fix: {fixer: sharedptr_callback}
+  evidence:
+    - https://github.com/ros2/rclcpp/pull/2975
+    - https://github.com/ros2/rclcpp/blob/jazzy/rclcpp/include/rclcpp/any_subscription_callback.hpp
+
+- id: rclcpp-rmw-qos-profile-in-create
+  files: [cpp]
+  pattern: '\bcreate_(client|service)\s*<[^;]*?rmw_qos_profile_\w+'
+  multiline: true
+  removed: kilted
+  message: create_client()/create_service() overloads taking rmw_qos_profile_t were removed in Kilted. Pass rclcpp::QoS (for example rclcpp::ServicesQoS()).
+  evidence: [https://github.com/ros2/rclcpp/pull/2575]
+
+- id: rclcpp-component-manager-old-api
+  files: [cpp]
+  pattern: '\b(OnLoadNode|OnUnloadNode|OnListNodes)\s*\('
+  removed: kilted
+  message: ComponentManager::OnLoadNode/OnUnloadNode/OnListNodes were removed in Kilted. Override on_load_node/on_unload_node/on_list_nodes.
+  evidence: [https://github.com/ros2/rclcpp/pull/2585]
+
+- id: ament-index-cpp-string-api
+  files: [cpp]
+  pattern: '\bget_package_share_directory\s*\('
+  deprecated: lyrical
+  message: >-
+    ament_index_cpp::get_package_share_directory() warns in Lyrical. Use get_package_share_path(),
+    which returns a std::filesystem::path (call .string() where a std::string is needed).
+  evidence: [https://github.com/ament/ament_index/blob/lyrical/ament_index_cpp/include/ament_index_cpp/get_package_share_directory.hpp]
+
+# ---------------------------------------------------------------- rcutils / rcpputils / rcl
+- id: rcutils-get-env-header
+  files: [cpp]
+  pattern: '#\s*include\s*[<"]rcutils/get_env\.h[>"]'
+  removed: jazzy
+  message: rcutils/get_env.h was removed. Include rcutils/env.h.
+  fix: {include: rcutils/env.h}
+  evidence: [https://github.com/ros2/rcutils/tree/jazzy/include/rcutils]
+
+- id: rcpputils-get-env-header
+  files: [cpp]
+  pattern: '#\s*include\s*[<"]rcpputils/get_env\.hpp[>"]'
+  removed: kilted
+  message: rcpputils/get_env.hpp was removed in Kilted. Include rcpputils/env.hpp.
+  fix: {include: rcpputils/env.hpp}
+  evidence: [https://github.com/ros2/rcpputils/tree/kilted/include/rcpputils]
+
+- id: rcpputils-filesystem
+  files: [cpp]
+  pattern: '\brcpputils::fs::'
+  deprecated: kilted
+  removed: lyrical
+  message: rcpputils::fs::path was removed in Lyrical. Use std::filesystem.
+  evidence: [https://github.com/ros2/rcpputils/pull/196, https://github.com/ros2/rcpputils/pull/212]
+
+- id: rcpputils-clamp
+  files: [cpp]
+  pattern: '\brcppmath::clamp\b|rcppmath/clamp\.hpp'
+  deprecated: iron
+  removed: kilted
+  message: rcppmath::clamp was removed in Kilted. Use std::clamp.
+  evidence: [https://github.com/ros2/rcpputils/tree/kilted/include]
+
+- id: tf2-error-enum-old-names
+  files: [cpp]
+  pattern: '\bTF2Error::(NO_ERROR|LOOKUP_ERROR|CONNECTIVITY_ERROR|EXTRAPOLATION_ERROR|INVALID_ARGUMENT_ERROR|TIMEOUT_ERROR|TRANSFORM_ERROR)\b'
+  removed: kilted
+  message: The un-prefixed tf2::TF2Error values were removed in Kilted. Use TF2_NO_ERROR, TF2_LOOKUP_ERROR, and so on.
+  fix: {replace_regex: ['TF2Error::(\w+)', 'TF2Error::TF2_\1']}
+  evidence: [https://github.com/ros2/geometry2/pull/699]
+
+- id: pluginlib-create-class-instance
+  files: [cpp]
+  pattern: '\bcreateClassInstance\s*\('
+  removed: kilted
+  message: pluginlib ClassLoader::createClassInstance() was removed in Kilted. Use createSharedInstance() or createUniqueInstance().
+  evidence: [https://github.com/ros/pluginlib/pull/256]
+
+- id: message-filters-rmw-qos
+  files: [cpp]
+  pattern: '(?:\.subscribe\s*\(|message_filters::Subscriber\s*<[^;]*?)[^;]*?\brmw_qos_profile_\w+'
+  multiline: true
+  file_requires: 'message_filters/'
+  deprecated: kilted
+  removed: lyrical
+  message: message_filters::Subscriber no longer accepts rmw_qos_profile_t in Lyrical. Pass rclcpp::QoS (for example rclcpp::SensorDataQoS()).
+  fix: {fixer: rmw_qos}
+  evidence: [https://github.com/ros2/message_filters/pull/127, https://github.com/ros2/message_filters/pull/177]
+
+- id: image-transport-rmw-qos
+  files: [cpp]
+  pattern: '(?:\bimage_transport::create_\w+\s*\(|\.advertise(?:Camera)?\s*\(|\.subscribe(?:Camera)?\s*\()[^;]*?\brmw_qos_profile_\w+'
+  multiline: true
+  file_requires: 'image_transport/'
+  deprecated: lyrical
+  message: image_transport functions taking rmw_qos_profile_t warn in Lyrical. Pass rclcpp::QoS.
+  fix: {fixer: rmw_qos}
+  evidence: [https://github.com/ros-perception/image_common/pull/364]
+
+- id: tracetools-old-macros
+  files: [cpp]
+  pattern: '^(?!\s*#\s*define).*?\b(?:TRACEPOINT|DECLARE_TRACEPOINT|TRACEPOINT_ENABLED)\s*\('
+  file_requires: '#\s*include\s*[<"]tracetools/tracetools\.h[>"]'
+  removed: kilted
+  message: The un-prefixed TRACEPOINT macros were removed in Kilted. Use TRACETOOLS_TRACEPOINT and friends.
+  evidence: [https://github.com/ros2/ros2_tracing/tree/kilted/tracetools/include/tracetools]
+
+# ---------------------------------------------------------------- rclpy / Python
+- id: rclpy-logger-warn
+  files: [python]
+  pattern: '(?:\bget_logger\(\s*\)|\b\w*logger\w*)\s*\.warn\s*\('
+  removed: lyrical
+  deprecated: humble
+  message: Logger.warn() is gone from rclpy in Lyrical (AttributeError at run time). Use .warning().
+  fix: {replace_regex: ['\.warn(\s*\()', '.warning\1']}
+  evidence: [https://github.com/ros2/rclpy/pull/1456, https://github.com/ros2/rclpy/blob/lyrical/rclpy/rclpy/impl/rcutils_logger.py]
+
+- id: rclpy-declare-parameter-name-only
+  files: [python]
+  pattern: '\.declare_parameter\s*\(\s*[''"][^''"]+[''"]\s*\)'
+  removed: lyrical
+  message: >-
+    declare_parameter('name') with no default raises TypeError in Lyrical. Give a default value,
+    a Parameter.Type, or a descriptor with dynamic_typing=True.
+  evidence: [https://github.com/ros2/rclpy/pull/1456]
+
+- id: rclpy-qos-rmw-aliases
+  files: [python]
+  pattern: '\b(QoS)?(History|Reliability|Durability|Liveliness)Policy\.RMW_QOS_POLICY_\w+'
+  removed: lyrical
+  message: The RMW_QOS_POLICY_* names on rclpy QoS policy enums were removed in Lyrical. Use the short names (KEEP_LAST, RELIABLE, ...).
+  fix: {replace_regex: ['RMW_QOS_POLICY_(HISTORY|RELIABILITY|DURABILITY|LIVELINESS)_(\w+)', '\2']}
+  evidence: [https://github.com/ros2/rclpy/pull/1456]
+
+- id: rclpy-qos-event-module
+  files: [python]
+  pattern: '\brclpy\.qos_event\b|from\s+rclpy\s+import\s+qos_event\b'
+  removed: lyrical
+  message: rclpy.qos_event was removed in Lyrical. Import from rclpy.event_handler.
+  fix: {replace_map: {rclpy.qos_event: rclpy.event_handler}}
+  evidence: [https://github.com/ros2/rclpy/pull/1456]
+
+- id: rclpy-qos-event-handler-class
+  files: [python]
+  pattern: '\bQoSEventHandler\b'
+  removed: lyrical
+  message: rclpy QoSEventHandler was removed in Lyrical. Use EventHandler.
+  fix: {replace: 'EventHandler'}
+  evidence: [https://github.com/ros2/rclpy/pull/1456]
+
+- id: rclpy-topic-endpoint-info-module
+  files: [python]
+  pattern: '\brclpy\.topic_endpoint_info\b|\bTopicEndpointTypeEnum\b'
+  removed: lyrical
+  message: rclpy.topic_endpoint_info became rclpy.endpoint_info in Lyrical, and TopicEndpointTypeEnum became EndpointTypeEnum.
+  fix: {replace_map: {rclpy.topic_endpoint_info: rclpy.endpoint_info, TopicEndpointTypeEnum: EndpointTypeEnum}}
+  evidence: [https://github.com/ros2/rclpy/tree/lyrical/rclpy/rclpy]
+
+- id: launch-some-actions-type
+  files: [python, launch]
+  pattern: '\bSomeActionsType\b|launch\.some_actions_type'
+  removed: jazzy
+  message: launch.some_actions_type / SomeActionsType was removed in Jazzy. Use launch.some_entities_type / SomeEntitiesType.
+  fix: {replace_map: {SomeActionsType: SomeEntitiesType, some_actions_type: some_entities_type}}
+  evidence: [https://github.com/ros2/launch/tree/jazzy/launch/launch]
+
+- id: launch-ros-old-class-names
+  files: [python, launch]
+  pattern: '\b(PushRosNamespace|RosTimer)\b'
+  deprecated: iron
+  message: launch_ros PushRosNamespace/RosTimer were renamed PushROSNamespace/ROSTimer in Iron; the old names are kept only as aliases.
+  fix: {replace_map: {PushRosNamespace: PushROSNamespace, RosTimer: ROSTimer}}
+  evidence: [https://github.com/ros2/launch_ros/pull/326]
+
+- id: launch-configuration-equals
+  files: [python, launch]
+  pattern: '\bLaunchConfiguration(Not)?Equals\b'
+  deprecated: iron
+  message: LaunchConfigurationEquals/NotEquals are deprecated. Use IfCondition/UnlessCondition with an EqualsSubstitution.
+  evidence: [https://docs.ros.org/en/rolling/Releases/Release-Iron-Irwini.html]
+
+# ---------------------------------------------------------------- interfaces
+- id: msg-pose2d
+  files: [cpp, python, package_xml, cmake]
+  pattern: '\bgeometry_msgs(/|::|\.)msg(/|::|\.)Pose2D\b|geometry_msgs/pose2_d\.hpp'
+  removed: lyrical
+  message: geometry_msgs/msg/Pose2D was removed in Lyrical. Use geometry_msgs/msg/Pose (or your own message).
+  evidence: [https://github.com/ros2/common_interfaces/tree/lyrical/geometry_msgs/msg]
+
+- id: msg-actionlib-msgs
+  files: [cpp, python, package_xml, cmake]
+  pattern: '\bactionlib_msgs\b'
+  removed: lyrical
+  message: actionlib_msgs was removed in Lyrical (it was a ROS 1 leftover). Use action_msgs (GoalStatus, GoalInfo).
+  evidence: [https://github.com/ros2/common_interfaces/tree/lyrical]
+
+# ---------------------------------------------------------------- environment and middleware
+- id: env-ros-localhost-only
+  files: [env, launch, python, cpp, cmake]
+  pattern: '\bROS_LOCALHOST_ONLY\b(?:\s*=\s*["'']?\w*["'']?|["'']\s*,\s*["'']\w*["''])?'
+  deprecated: iron
+  changed: kilted
+  impact: error
+  message: >-
+    ROS_LOCALHOST_ONLY is ignored from Kilted on, so nodes become visible to the whole network again.
+    Use ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST.
+  fix:
+    replace_regex:
+      - ['^ROS_LOCALHOST_ONLY(\s*=\s*["'']?)1\b', 'ROS_AUTOMATIC_DISCOVERY_RANGE\1LOCALHOST']
+      - ['^ROS_LOCALHOST_ONLY(["'']\s*,\s*["''])1\b', 'ROS_AUTOMATIC_DISCOVERY_RANGE\1LOCALHOST']
+    unless: 'ROS_LOCALHOST_ONLY'
+  evidence: [https://github.com/ros2/rcl/pull/1169, https://docs.ros.org/en/rolling/Releases/Release-Iron-Irwini.html]
+
+- id: env-fastrtps-profiles-file
+  files: [env, launch, python, cpp, cmake]
+  pattern: '\bFASTRTPS_DEFAULT_PROFILES_FILE\b'
+  deprecated: kilted
+  message: FASTRTPS_DEFAULT_PROFILES_FILE warns in Kilted (Fast RTPS became Fast DDS). Use FASTDDS_DEFAULT_PROFILES_FILE.
+  fix: {replace: 'FASTDDS_DEFAULT_PROFILES_FILE'}
+  evidence: [https://github.com/ros2/rmw_fastrtps/blob/kilted/rmw_fastrtps_shared_cpp/src/participant.cpp]
+
+# ---------------------------------------------------------------- command line
+- id: ros2bag-exclude
+  files: [env, launch, python]
+  pattern: 'ros2\s+bag\s+record\b[^\n]*\s(--exclude|-x)(\s|=)'
+  removed: jazzy
+  message: ros2 bag record --exclude / -x became --exclude-regex in Jazzy; the old flags are rejected.
+  fix: {replace_regex: ['(\s)(?:--exclude|-x)(\s|=)$', '\1--exclude-regex\2']}
+  evidence: [https://github.com/ros2/rosbag2/pull/1480]
+
+- id: ros2bag-topics-regex
+  files: [env, launch, python]
+  pattern: 'ros2\s+bag\s+play\b[^\n]*--topics-regex'
+  removed: jazzy
+  message: ros2 bag play --topics-regex was renamed --regex (-e).
+  fix: {replace: '--regex'}
+  evidence: [https://github.com/ros2/rosbag2/tree/jazzy/ros2bag]
+
+# ---------------------------------------------------------------- simulation
+- id: gazebo-classic
+  files: [package_xml, cmake, launch, python]
+  pattern: '\bgazebo_(ros|plugins|msgs|dev|ros_pkgs)\b|\bgazebo_ros2_control\b'
+  removed: jazzy
+  message: >-
+    Gazebo Classic (gazebo_ros, gazebo_plugins, gazebo_ros2_control) is not released for Jazzy or later.
+    Move to Gazebo (gz sim) with ros_gz_sim, ros_gz_bridge and gz_ros2_control.
+  evidence: [https://docs.ros.org/en/jazzy/Releases/Release-Jazzy-Jalisco.html, https://gazebosim.org/docs/latest/migrating_gazebo_classic_ros2_packages/]
+
+- id: gazebo-classic-plugin
+  files: [urdf]
+  pattern: 'libgazebo_ros_\w+\.so|libgazebo_ros2_control\.so'
+  removed: jazzy
+  max_severity: warning
+  message: >-
+    This URDF/SDF loads a Gazebo Classic plugin, which does not exist for Jazzy or later.
+    It only matters if you simulate: Gazebo (gz sim) uses systems instead, for example
+    gz-sim-diff-drive-system.
+  evidence: [https://gazebosim.org/docs/latest/migrating_gazebo_classic_ros2_packages/]
