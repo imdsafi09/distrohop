@@ -10,8 +10,8 @@ jobs:
       matrix:
         python: ["3.10", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
@@ -32,7 +32,7 @@ jobs:
       D: ${{ matrix.distro }}
       WS: /tmp/ws
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install
         run: |
           apt-get update
@@ -44,27 +44,36 @@ jobs:
         run: |
           source /opt/ros/$D/setup.bash
           cd $WS
+          if [ "$D" = humble ]; then
+            colcon build --event-handlers console_direct+
+            source install/setup.bash
+            ros2 run hop_cpp hop_node
+            python3 hop_check.py
+            exit 0
+          fi
           /tmp/venv/bin/distrohop scan . --from humble --to $D --fail-on never
           if colcon build --event-handlers console_direct+; then
-            if [ "$D" != humble ]; then echo "::error::the unfixed workspace built on $D; the test workspace no longer shows a break"; exit 1; fi
-          else
-            if [ "$D" = humble ]; then echo "::error::the test workspace does not build on humble"; exit 1; fi
-            echo "Does not build on $D, as expected."
+            echo "::error::the unfixed workspace built on $D; the test workspace no longer shows a break"
+            exit 1
           fi
+          echo "Does not build on $D, as expected."
           rm -rf build install log
       - name: distrohop fix
+        if: matrix.distro != 'humble'
         run: |
           cd $WS
           /tmp/venv/bin/distrohop fix . --from humble --to $D --warnings
           /tmp/venv/bin/distrohop fix . --from humble --to $D --warnings --write
           /tmp/venv/bin/distrohop scan . --from humble --to $D --fail-on error
       - name: Build after the fix, deprecation warnings as errors
+        if: matrix.distro != 'humble'
         run: |
           source /opt/ros/$D/setup.bash
           cd $WS
           colcon build --event-handlers console_direct+ \
             --cmake-args "-DCMAKE_CXX_FLAGS=-Werror=deprecated-declarations -Werror=cpp"
       - name: Run it
+        if: matrix.distro != 'humble'
         run: |
           source /opt/ros/$D/setup.bash
           cd $WS
